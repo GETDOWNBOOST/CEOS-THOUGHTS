@@ -12,7 +12,13 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import type { Property } from "@shared/schema";
 
 export default function PropertySearch() {
-  const [filters, setFilters] = useState({
+  const [filters, setFilters] = useState<{
+    city: string;
+    priceMin?: number;
+    priceMax?: number;
+    propertyType: string;
+    bedrooms?: number;
+  }>({
     city: "Toronto",
     priceMin: undefined,
     priceMax: undefined,

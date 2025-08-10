@@ -18,17 +18,17 @@ export default function Header() {
             </div>
             <div className="hidden md:block ml-10">
               <div className="flex items-baseline space-x-4">
-                <Link href="/search">
-                  <a className="text-gray-900 hover:text-primary px-3 py-2 text-sm font-medium transition-colors">Find</a>
+                <Link href="/search" className="text-gray-900 hover:text-primary px-3 py-2 text-sm font-medium transition-colors">
+                  Find
                 </Link>
-                <Link href="/pre-qualification">
-                  <a className="text-gray-900 hover:text-primary px-3 py-2 text-sm font-medium transition-colors">Buy</a>
+                <Link href="/pre-qualification" className="text-gray-900 hover:text-primary px-3 py-2 text-sm font-medium transition-colors">
+                  Buy
                 </Link>
-                <Link href="/valuation">
-                  <a className="text-gray-900 hover:text-primary px-3 py-2 text-sm font-medium transition-colors">Sell</a>
+                <Link href="/valuation" className="text-gray-900 hover:text-primary px-3 py-2 text-sm font-medium transition-colors">
+                  Sell
                 </Link>
-                <Link href="/agents">
-                  <a className="text-gray-900 hover:text-primary px-3 py-2 text-sm font-medium transition-colors">Agents</a>
+                <Link href="/agents" className="text-gray-900 hover:text-primary px-3 py-2 text-sm font-medium transition-colors">
+                  Agents
                 </Link>
               </div>
             </div>

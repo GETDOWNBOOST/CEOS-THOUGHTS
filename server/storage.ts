@@ -108,7 +108,14 @@ export class MemStorage implements IStorage {
 
     agents.forEach(agent => {
       const id = randomUUID();
-      this.agents.set(id, { ...agent, id, isActive: true });
+      this.agents.set(id, { 
+        ...agent, 
+        id, 
+        isActive: true, 
+        profileImageUrl: agent.profileImageUrl || null, 
+        bio: null,
+        regions: [...agent.regions] as string[]
+      });
     });
 
     // Seed properties
@@ -240,7 +247,10 @@ export class MemStorage implements IStorage {
       this.properties.set(id, { 
         ...property, 
         id, 
-        listingDate: new Date()
+        listingDate: new Date(),
+        isActive: property.isActive ?? true,
+        downPaymentBoost: property.downPaymentBoost || null,
+        description: property.description || null
       });
     });
   }
@@ -258,7 +268,8 @@ export class MemStorage implements IStorage {
     const user: User = { 
       ...insertUser, 
       id,
-      createdAt: new Date()
+      createdAt: new Date(),
+      phone: insertUser.phone || null
     };
     this.users.set(id, user);
     return user;
@@ -297,7 +308,10 @@ export class MemStorage implements IStorage {
     const property: Property = { 
       ...insertProperty, 
       id,
-      listingDate: new Date()
+      listingDate: new Date(),
+      isActive: insertProperty.isActive ?? true,
+      downPaymentBoost: insertProperty.downPaymentBoost || null,
+      description: insertProperty.description || null
     };
     this.properties.set(id, property);
     return property;
@@ -318,7 +332,14 @@ export class MemStorage implements IStorage {
 
   async createAgent(insertAgent: InsertAgent): Promise<Agent> {
     const id = randomUUID();
-    const agent: Agent = { ...insertAgent, id, isActive: true };
+    const agent: Agent = { 
+      ...insertAgent, 
+      id, 
+      isActive: true,
+      profileImageUrl: insertAgent.profileImageUrl || null,
+      bio: insertAgent.bio || null,
+      regions: [...insertAgent.regions] as string[]
+    };
     this.agents.set(id, agent);
     return agent;
   }
@@ -328,7 +349,8 @@ export class MemStorage implements IStorage {
     const view: PropertyView = { 
       ...insertView, 
       id,
-      viewedAt: new Date()
+      viewedAt: new Date(),
+      userId: insertView.userId || null
     };
     this.propertyViews.set(id, view);
     return view;
@@ -359,7 +381,8 @@ export class MemStorage implements IStorage {
       monthlyPayment: Math.floor(maxMonthlyPayment),
       debtToIncomeRatio: debtToIncomeRatio.toString(),
       approvalLikelihood,
-      createdAt: new Date()
+      createdAt: new Date(),
+      userId: insertPrequal.userId || null
     };
     
     this.prequalifications.set(id, prequalification);
@@ -405,7 +428,10 @@ export class MemStorage implements IStorage {
       ...insertRequest,
       id,
       status: "pending",
-      createdAt: new Date()
+      createdAt: new Date(),
+      userId: insertRequest.userId || null,
+      message: insertRequest.message || null,
+      agentId: insertRequest.agentId || null
     };
     this.tourRequests.set(id, request);
     return request;
