@@ -5,7 +5,9 @@ import {
   insertPrequalificationSchema, 
   insertHomeValuationSchema,
   insertPropertyViewSchema,
-  insertTourRequestSchema
+  insertTourRequestSchema,
+  insertUserPreferencesSchema,
+  insertPropertyRecommendationSchema
 } from "@shared/schema";
 import { z } from "zod";
 
@@ -150,6 +152,71 @@ export async function registerRoutes(app: Express): Promise<Server> {
       } else {
         res.status(500).json({ message: "Failed to create tour request" });
       }
+    }
+  });
+
+  // User preferences routes
+  app.post("/api/user-preferences", async (req, res) => {
+    try {
+      const validatedData = insertUserPreferencesSchema.parse(req.body);
+      const preferences = await storage.createUserPreferences(validatedData);
+      res.status(201).json(preferences);
+    } catch (error) {
+      console.error("Error creating user preferences:", error);
+      if (error instanceof z.ZodError) {
+        res.status(400).json({ message: "Invalid data", errors: error.errors });
+      } else {
+        res.status(500).json({ message: "Failed to create user preferences" });
+      }
+    }
+  });
+
+  app.put("/api/user-preferences/:userId", async (req, res) => {
+    try {
+      const validatedData = insertUserPreferencesSchema.partial().parse(req.body);
+      const preferences = await storage.updateUserPreferences(req.params.userId, validatedData);
+      res.json(preferences);
+    } catch (error) {
+      console.error("Error updating user preferences:", error);
+      if (error instanceof z.ZodError) {
+        res.status(400).json({ message: "Invalid data", errors: error.errors });
+      } else {
+        res.status(500).json({ message: "Failed to update user preferences" });
+      }
+    }
+  });
+
+  app.get("/api/user-preferences/:userId", async (req, res) => {
+    try {
+      const preferences = await storage.getUserPreferences(req.params.userId);
+      if (!preferences) {
+        return res.status(404).json({ message: "User preferences not found" });
+      }
+      res.json(preferences);
+    } catch (error) {
+      console.error("Error fetching user preferences:", error);
+      res.status(500).json({ message: "Failed to fetch user preferences" });
+    }
+  });
+
+  // Property recommendation routes
+  app.get("/api/recommendations/:userId", async (req, res) => {
+    try {
+      const recommendations = await storage.getRecommendations(req.params.userId);
+      res.json(recommendations);
+    } catch (error) {
+      console.error("Error fetching recommendations:", error);
+      res.status(500).json({ message: "Failed to fetch recommendations" });
+    }
+  });
+
+  app.post("/api/recommendations/generate/:userId", async (req, res) => {
+    try {
+      const recommendations = await storage.generateRecommendations(req.params.userId);
+      res.json(recommendations);
+    } catch (error) {
+      console.error("Error generating recommendations:", error);
+      res.status(500).json({ message: "Failed to generate recommendations" });
     }
   });
 

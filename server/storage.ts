@@ -5,7 +5,9 @@ import {
   type PropertyView, type InsertPropertyView,
   type Prequalification, type InsertPrequalification,
   type HomeValuation, type InsertHomeValuation,
-  type TourRequest, type InsertTourRequest
+  type TourRequest, type InsertTourRequest,
+  type UserPreferences, type InsertUserPreferences,
+  type PropertyRecommendation, type InsertPropertyRecommendation
 } from "@shared/schema";
 import { randomUUID } from "crypto";
 
@@ -42,6 +44,16 @@ export interface IStorage {
   createTourRequest(request: InsertTourRequest): Promise<TourRequest>;
   getTourRequestsByUser(userId: string): Promise<TourRequest[]>;
   getTourRequestsByAgent(agentId: string): Promise<TourRequest[]>;
+
+  // User preferences operations
+  createUserPreferences(preferences: InsertUserPreferences): Promise<UserPreferences>;
+  updateUserPreferences(userId: string, preferences: Partial<InsertUserPreferences>): Promise<UserPreferences>;
+  getUserPreferences(userId: string): Promise<UserPreferences | undefined>;
+
+  // Property recommendation operations
+  generateRecommendations(userId: string): Promise<PropertyRecommendation[]>;
+  getRecommendations(userId: string): Promise<PropertyRecommendation[]>;
+  createRecommendation(recommendation: InsertPropertyRecommendation): Promise<PropertyRecommendation>;
 }
 
 export class MemStorage implements IStorage {
@@ -52,6 +64,8 @@ export class MemStorage implements IStorage {
   private prequalifications: Map<string, Prequalification> = new Map();
   private homeValuations: Map<string, HomeValuation> = new Map();
   private tourRequests: Map<string, TourRequest> = new Map();
+  private userPreferences: Map<string, UserPreferences> = new Map();
+  private propertyRecommendations: Map<string, PropertyRecommendation> = new Map();
 
   constructor() {
     this.seedData();
@@ -443,6 +457,259 @@ export class MemStorage implements IStorage {
 
   async getTourRequestsByAgent(agentId: string): Promise<TourRequest[]> {
     return Array.from(this.tourRequests.values()).filter(req => req.agentId === agentId);
+  }
+
+  // User preferences operations
+  async createUserPreferences(insertPreferences: InsertUserPreferences): Promise<UserPreferences> {
+    const id = randomUUID();
+    const preferences: UserPreferences = {
+      ...insertPreferences,
+      id,
+      preferredCities: (insertPreferences.preferredCities || []) as string[],
+      propertyTypes: (insertPreferences.propertyTypes || []) as string[],
+      lifestylePreferences: (insertPreferences.lifestylePreferences || []) as string[],
+      updatedAt: new Date(),
+      userId: insertPreferences.userId || null,
+      budgetMin: insertPreferences.budgetMin || null,
+      budgetMax: insertPreferences.budgetMax || null,
+      minBedrooms: insertPreferences.minBedrooms || null,
+      maxBedrooms: insertPreferences.maxBedrooms || null,
+      minBathrooms: insertPreferences.minBathrooms || null,
+      commuteLocation: insertPreferences.commuteLocation || null,
+      maxCommuteTime: insertPreferences.maxCommuteTime || null
+    };
+    this.userPreferences.set(id, preferences);
+    return preferences;
+  }
+
+  async updateUserPreferences(userId: string, updates: Partial<InsertUserPreferences>): Promise<UserPreferences> {
+    const existing = Array.from(this.userPreferences.values()).find(pref => pref.userId === userId);
+    
+    if (existing) {
+      const updated: UserPreferences = {
+        ...existing,
+        ...updates,
+        preferredCities: (updates.preferredCities || existing.preferredCities) as string[],
+        propertyTypes: (updates.propertyTypes || existing.propertyTypes) as string[],
+        lifestylePreferences: (updates.lifestylePreferences || existing.lifestylePreferences) as string[],
+        updatedAt: new Date()
+      };
+      this.userPreferences.set(existing.id, updated);
+      return updated;
+    } else {
+      // Create new preferences if none exist
+      return this.createUserPreferences({ userId, ...updates });
+    }
+  }
+
+  async getUserPreferences(userId: string): Promise<UserPreferences | undefined> {
+    return Array.from(this.userPreferences.values()).find(pref => pref.userId === userId);
+  }
+
+  // Property recommendation operations
+  async generateRecommendations(userId: string): Promise<PropertyRecommendation[]> {
+    const userPrefs = await this.getUserPreferences(userId);
+    const userViews = await this.getUserPropertyViews(userId);
+    const allProperties = await this.getProperties();
+    
+    // AI algorithm to score properties based on user preferences and behavior
+    const recommendations: PropertyRecommendation[] = [];
+    
+    for (const property of allProperties) {
+      const score = this.calculatePropertyScore(property, userPrefs, userViews);
+      const reasons = this.generateRecommendationReasons(property, userPrefs, userViews, score);
+      
+      if (score > 0.3) { // Only recommend properties with decent scores
+        const recommendation: PropertyRecommendation = {
+          id: randomUUID(),
+          userId,
+          propertyId: property.id,
+          score: score.toString(),
+          reasons,
+          matchFactors: this.calculateMatchFactors(property, userPrefs, userViews) || null,
+          generatedAt: new Date()
+        };
+        
+        recommendations.push(recommendation);
+        this.propertyRecommendations.set(recommendation.id, recommendation);
+      }
+    }
+    
+    // Sort by score (highest first) and return top 20
+    return recommendations
+      .sort((a, b) => parseFloat(b.score) - parseFloat(a.score))
+      .slice(0, 20);
+  }
+
+  async getRecommendations(userId: string): Promise<PropertyRecommendation[]> {
+    return Array.from(this.propertyRecommendations.values())
+      .filter(rec => rec.userId === userId)
+      .sort((a, b) => parseFloat(b.score) - parseFloat(a.score));
+  }
+
+  async createRecommendation(insertRecommendation: InsertPropertyRecommendation): Promise<PropertyRecommendation> {
+    const id = randomUUID();
+    const recommendation: PropertyRecommendation = {
+      ...insertRecommendation,
+      id,
+      reasons: (insertRecommendation.reasons || []) as string[],
+      generatedAt: new Date(),
+      userId: insertRecommendation.userId || null
+    };
+    this.propertyRecommendations.set(id, recommendation);
+    return recommendation;
+  }
+
+  // AI scoring algorithm
+  private calculatePropertyScore(
+    property: Property, 
+    userPrefs: UserPreferences | undefined, 
+    userViews: PropertyView[]
+  ): number {
+    let score = 0.5; // Base score
+    
+    if (!userPrefs) return score;
+    
+    // Budget matching (30% weight)
+    if (userPrefs.budgetMin && userPrefs.budgetMax) {
+      if (property.price >= userPrefs.budgetMin && property.price <= userPrefs.budgetMax) {
+        score += 0.3;
+      } else if (property.price < userPrefs.budgetMin) {
+        score += 0.15; // Still decent if under budget
+      } else {
+        score -= 0.2; // Penalty for over budget
+      }
+    }
+    
+    // Location matching (25% weight)
+    if (userPrefs.preferredCities && userPrefs.preferredCities.includes(property.city)) {
+      score += 0.25;
+    }
+    
+    // Property type matching (20% weight)
+    if (userPrefs.propertyTypes && userPrefs.propertyTypes.includes(property.propertyType)) {
+      score += 0.2;
+    }
+    
+    // Bedroom/bathroom matching (15% weight)
+    if (userPrefs.minBedrooms && property.bedrooms >= userPrefs.minBedrooms) {
+      score += 0.075;
+    }
+    if (userPrefs.maxBedrooms && property.bedrooms <= userPrefs.maxBedrooms) {
+      score += 0.075;
+    }
+    if (userPrefs.minBathrooms && property.bathrooms >= userPrefs.minBathrooms) {
+      score += 0.075;
+    }
+    
+    // Behavioral matching (10% weight) - based on user views
+    const likedProperties = userViews.filter(view => view.action === 'like');
+    const passedProperties = userViews.filter(view => view.action === 'pass');
+    
+    // Boost score if similar to liked properties
+    likedProperties.forEach(view => {
+      const likedProperty = this.properties.get(view.propertyId);
+      if (likedProperty && this.arePropertiesSimilar(property, likedProperty)) {
+        score += 0.05;
+      }
+    });
+    
+    // Reduce score if similar to passed properties  
+    passedProperties.forEach(view => {
+      const passedProperty = this.properties.get(view.propertyId);
+      if (passedProperty && this.arePropertiesSimilar(property, passedProperty)) {
+        score -= 0.03;
+      }
+    });
+    
+    return Math.max(0, Math.min(1, score)); // Clamp between 0 and 1
+  }
+
+  private calculateMatchFactors(
+    property: Property, 
+    userPrefs: UserPreferences | undefined, 
+    userViews: PropertyView[]
+  ) {
+    if (!userPrefs) {
+      return { budgetMatch: 0, locationMatch: 0, preferenceMatch: 0, behaviorMatch: 0 };
+    }
+    
+    let budgetMatch = 0;
+    if (userPrefs.budgetMin && userPrefs.budgetMax) {
+      if (property.price >= userPrefs.budgetMin && property.price <= userPrefs.budgetMax) {
+        budgetMatch = 1;
+      } else if (property.price < userPrefs.budgetMin) {
+        budgetMatch = 0.7;
+      }
+    }
+    
+    const locationMatch = userPrefs.preferredCities?.includes(property.city) ? 1 : 0;
+    const preferenceMatch = userPrefs.propertyTypes?.includes(property.propertyType) ? 1 : 0;
+    
+    const likedCount = userViews.filter(view => view.action === 'like').length;
+    const behaviorMatch = likedCount > 0 ? Math.min(likedCount / 10, 1) : 0;
+    
+    return { budgetMatch, locationMatch, preferenceMatch, behaviorMatch };
+  }
+
+  private generateRecommendationReasons(
+    property: Property, 
+    userPrefs: UserPreferences | undefined, 
+    userViews: PropertyView[],
+    score: number
+  ): string[] {
+    const reasons: string[] = [];
+    
+    if (!userPrefs) {
+      reasons.push("Great starter home");
+      return reasons;
+    }
+    
+    if (userPrefs.budgetMin && userPrefs.budgetMax && 
+        property.price >= userPrefs.budgetMin && property.price <= userPrefs.budgetMax) {
+      reasons.push("Within your budget range");
+    }
+    
+    if (userPrefs.preferredCities?.includes(property.city)) {
+      reasons.push(`Located in your preferred area: ${property.city}`);
+    }
+    
+    if (userPrefs.propertyTypes?.includes(property.propertyType)) {
+      reasons.push(`Matches your preferred property type: ${property.propertyType}`);
+    }
+    
+    if (property.downPaymentBoost && property.downPaymentBoost > 0) {
+      reasons.push(`Down payment boost available: $${property.downPaymentBoost.toLocaleString()}`);
+    }
+    
+    if (score > 0.8) {
+      reasons.push("Excellent match for your preferences");
+    } else if (score > 0.6) {
+      reasons.push("Good match for your lifestyle");
+    }
+    
+    const likedSimilar = userViews.some(view => {
+      if (view.action === 'like') {
+        const likedProperty = this.properties.get(view.propertyId);
+        return likedProperty && this.arePropertiesSimilar(property, likedProperty);
+      }
+      return false;
+    });
+    
+    if (likedSimilar) {
+      reasons.push("Similar to properties you've liked");
+    }
+    
+    return reasons;
+  }
+
+  private arePropertiesSimilar(prop1: Property, prop2: Property): boolean {
+    return (
+      prop1.city === prop2.city &&
+      prop1.propertyType === prop2.propertyType &&
+      Math.abs(prop1.bedrooms - prop2.bedrooms) <= 1 &&
+      Math.abs(prop1.price - prop2.price) <= 100000
+    );
   }
 }
 

@@ -92,6 +92,39 @@ export const tourRequests = pgTable("tour_requests", {
   createdAt: timestamp("created_at").defaultNow(),
 });
 
+// User preferences for AI matching
+export const userPreferences = pgTable("user_preferences", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  userId: varchar("user_id").references(() => users.id),
+  budgetMin: integer("budget_min"),
+  budgetMax: integer("budget_max"),
+  preferredCities: json("preferred_cities").$type<string[]>().default(sql`'[]'`),
+  propertyTypes: json("property_types").$type<string[]>().default(sql`'[]'`), // ['condo', 'house', 'townhouse']
+  minBedrooms: integer("min_bedrooms"),
+  maxBedrooms: integer("max_bedrooms"),
+  minBathrooms: integer("min_bathrooms"),
+  lifestylePreferences: json("lifestyle_preferences").$type<string[]>().default(sql`'[]'`), // ['schools', 'transit', 'nightlife', 'parks']
+  commuteLocation: text("commute_location"),
+  maxCommuteTime: integer("max_commute_time"), // in minutes
+  updatedAt: timestamp("updated_at").defaultNow(),
+});
+
+// AI recommendation scores
+export const propertyRecommendations = pgTable("property_recommendations", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  userId: varchar("user_id").references(() => users.id),
+  propertyId: varchar("property_id").references(() => properties.id).notNull(),
+  score: decimal("score", { precision: 5, scale: 3 }).notNull(), // 0.000 - 1.000
+  reasons: json("reasons").$type<string[]>().default(sql`'[]'`), // Reasons for recommendation
+  matchFactors: json("match_factors").$type<{
+    budgetMatch: number;
+    locationMatch: number;
+    preferenceMatch: number;
+    behaviorMatch: number;
+  }>(),
+  generatedAt: timestamp("generated_at").defaultNow(),
+});
+
 // Insert schemas
 export const insertUserSchema = createInsertSchema(users).omit({
   id: true,
@@ -135,6 +168,16 @@ export const insertTourRequestSchema = createInsertSchema(tourRequests).omit({
   createdAt: true,
 });
 
+export const insertUserPreferencesSchema = createInsertSchema(userPreferences).omit({
+  id: true,
+  updatedAt: true,
+});
+
+export const insertPropertyRecommendationSchema = createInsertSchema(propertyRecommendations).omit({
+  id: true,
+  generatedAt: true,
+});
+
 // Types
 export type InsertUser = z.infer<typeof insertUserSchema>;
 export type User = typeof users.$inferSelect;
@@ -156,3 +199,9 @@ export type HomeValuation = typeof homeValuations.$inferSelect;
 
 export type InsertTourRequest = z.infer<typeof insertTourRequestSchema>;
 export type TourRequest = typeof tourRequests.$inferSelect;
+
+export type InsertUserPreferences = z.infer<typeof insertUserPreferencesSchema>;
+export type UserPreferences = typeof userPreferences.$inferSelect;
+
+export type InsertPropertyRecommendation = z.infer<typeof insertPropertyRecommendationSchema>;
+export type PropertyRecommendation = typeof propertyRecommendations.$inferSelect;

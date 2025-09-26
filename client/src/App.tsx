@@ -11,6 +11,7 @@ import PreQualification from "@/pages/pre-qualification";
 import Agents from "@/pages/agents";
 import PropertyDetails from "@/pages/property-details";
 import Affordability from "@/pages/affordability";
+import AIRecommendations from "@/pages/ai-recommendations";
 
 function Router() {
   return (
@@ -18,6 +19,7 @@ function Router() {
       <Route path="/" component={Home} />
       <Route path="/search" component={PropertySearch} />
       <Route path="/affordability" component={Affordability} />
+      <Route path="/ai-recommendations" component={AIRecommendations} />
       <Route path="/valuation" component={Valuation} />
       <Route path="/pre-qualification" component={PreQualification} />
       <Route path="/agents" component={Agents} />
