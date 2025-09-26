@@ -10,12 +10,14 @@ import Valuation from "@/pages/valuation";
 import PreQualification from "@/pages/pre-qualification";
 import Agents from "@/pages/agents";
 import PropertyDetails from "@/pages/property-details";
+import Affordability from "@/pages/affordability";
 
 function Router() {
   return (
     <Switch>
       <Route path="/" component={Home} />
       <Route path="/search" component={PropertySearch} />
+      <Route path="/affordability" component={Affordability} />
       <Route path="/valuation" component={Valuation} />
       <Route path="/pre-qualification" component={PreQualification} />
       <Route path="/agents" component={Agents} />

@@ -1,0 +1,44 @@
+You are an expert full-stack developer and product architect.  
+I already have an app built, but it is missing many features that Zown (https://zown.ca) has.  
+I want you to **analyze Zown’s platform features** and then **add/merge them into my existing app** while keeping my app’s custom purpose intact.
+
+Steps for you to follow:
+1. **Extract Zown’s core features and attributes:**
+   - AI-powered property/home matching based on user preferences
+   - Mortgage pre-qualification with partner banks/credit bureaus
+   - Smart offer suggestions and acceptance probability analysis
+   - Down-payment assistance / “Boost your budget” options
+   - Innovative leasehold ownership model (house vs land separation)
+   - AI valuation + future price projections
+   - Instant showing scheduler & realtor matching by location
+   - Budgeting & savings goal tracker (with gamification)
+   - Flat-fee commission model for sellers
+   - User qualification dashboard (income, savings, debt, credit)
+
+2. **Compare with my current app** (the code I will provide you).
+   - Identify which features are already implemented.
+   - Mark missing features.
+
+3. **Implement the missing features** by extending my existing codebase:
+   - Add the necessary backend APIs, database models, and frontend UI flows.
+   - Ensure integrations for financial/mortgage checks use modular mock services first.
+   - Keep my app’s design language and architecture consistent.
+
+4. **Prioritize features**:
+   - Must-have: Mortgage pre-qualification, AI property matching, showing scheduler, user qualification dashboard
+   - High-value: Valuation tools, budgeting/savings tracker
+   - Differentiators: Down-payment assistance, leasehold ownership model, flat-fee commissions
+
+5. **Deliverables:**
+   - Updated code with all new feature modules
+   - Documentation on what was added and how to use it
+   - Feature flags so I can toggle features on/off
+   - Migration scripts for any new database tables
+   - Clear notes on which features rely on third-party APIs vs can be mocked
+
+6. **Constraints:**
+   - Keep the app secure (handle sensitive user data correctly).
+   - Keep it modular (so I can add/remove features later).
+   - Use scalable architecture so it can handle growth.
+
+Now, wait for me to paste my existing app code, then analyze it and upgrade it with Zown’s missing features.

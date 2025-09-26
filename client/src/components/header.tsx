@@ -21,6 +21,9 @@ export default function Header() {
                 <Link href="/search" className="text-gray-900 hover:text-primary px-3 py-2 text-sm font-medium transition-colors">
                   Find
                 </Link>
+                <Link href="/affordability" className="text-gray-900 hover:text-primary px-3 py-2 text-sm font-medium transition-colors">
+                  Calculator
+                </Link>
                 <Link href="/pre-qualification" className="text-gray-900 hover:text-primary px-3 py-2 text-sm font-medium transition-colors">
                   Buy
                 </Link>
@@ -58,6 +61,9 @@ export default function Header() {
           <div className="px-2 pt-2 pb-3 space-y-1">
             <Link href="/search">
               <a className="block px-3 py-2 text-base font-medium text-gray-900 hover:text-primary transition-colors">Find</a>
+            </Link>
+            <Link href="/affordability">
+              <a className="block px-3 py-2 text-base font-medium text-gray-900 hover:text-primary transition-colors">Calculator</a>
             </Link>
             <Link href="/pre-qualification">
               <a className="block px-3 py-2 text-base font-medium text-gray-900 hover:text-primary transition-colors">Buy</a>
