@@ -18,6 +18,9 @@ export default function Header() {
             </div>
             <div className="hidden md:block ml-10">
               <div className="flex items-baseline space-x-4">
+                <Link href="/about" className="text-gray-900 hover:text-primary px-3 py-2 text-sm font-medium transition-colors">
+                  About
+                </Link>
                 <Link href="/search" className="text-gray-900 hover:text-primary px-3 py-2 text-sm font-medium transition-colors">
                   Find
                 </Link>
@@ -62,23 +65,26 @@ export default function Header() {
       {mobileMenuOpen && (
         <div className="md:hidden bg-white border-t">
           <div className="px-2 pt-2 pb-3 space-y-1">
-            <Link href="/search">
-              <a className="block px-3 py-2 text-base font-medium text-gray-900 hover:text-primary transition-colors">Find</a>
+            <Link href="/about" className="block px-3 py-2 text-base font-medium text-gray-900 hover:text-primary transition-colors">
+              About
             </Link>
-            <Link href="/ai-recommendations">
-              <a className="block px-3 py-2 text-base font-bold text-primary hover:text-blue-700 transition-colors">AI Match</a>
+            <Link href="/search" className="block px-3 py-2 text-base font-medium text-gray-900 hover:text-primary transition-colors">
+              Find
             </Link>
-            <Link href="/affordability">
-              <a className="block px-3 py-2 text-base font-medium text-gray-900 hover:text-primary transition-colors">Calculator</a>
+            <Link href="/ai-recommendations" className="block px-3 py-2 text-base font-bold text-primary hover:text-blue-700 transition-colors">
+              AI Match
             </Link>
-            <Link href="/pre-qualification">
-              <a className="block px-3 py-2 text-base font-medium text-gray-900 hover:text-primary transition-colors">Buy</a>
+            <Link href="/affordability" className="block px-3 py-2 text-base font-medium text-gray-900 hover:text-primary transition-colors">
+              Calculator
             </Link>
-            <Link href="/valuation">
-              <a className="block px-3 py-2 text-base font-medium text-gray-900 hover:text-primary transition-colors">Sell</a>
+            <Link href="/pre-qualification" className="block px-3 py-2 text-base font-medium text-gray-900 hover:text-primary transition-colors">
+              Buy
             </Link>
-            <Link href="/agents">
-              <a className="block px-3 py-2 text-base font-medium text-gray-900 hover:text-primary transition-colors">Agents</a>
+            <Link href="/valuation" className="block px-3 py-2 text-base font-medium text-gray-900 hover:text-primary transition-colors">
+              Sell
+            </Link>
+            <Link href="/agents" className="block px-3 py-2 text-base font-medium text-gray-900 hover:text-primary transition-colors">
+              Agents
             </Link>
             <div className="border-t pt-4 pb-3">
               <a href="tel:+18444389696" className="block px-3 py-2 text-base font-medium text-primary">

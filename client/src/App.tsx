@@ -12,11 +12,13 @@ import Agents from "@/pages/agents";
 import PropertyDetails from "@/pages/property-details";
 import Affordability from "@/pages/affordability";
 import AIRecommendations from "@/pages/ai-recommendations";
+import AboutUs from "@/pages/about-us";
 
 function Router() {
   return (
     <Switch>
       <Route path="/" component={Home} />
+      <Route path="/about" component={AboutUs} />
       <Route path="/search" component={PropertySearch} />
       <Route path="/affordability" component={Affordability} />
       <Route path="/ai-recommendations" component={AIRecommendations} />

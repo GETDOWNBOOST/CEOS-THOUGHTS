@@ -7,7 +7,7 @@ import MortgageCalculator from "@/components/mortgage-calculator";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Link } from "wouter";
-import { Heart, Smile, Check, Star } from "lucide-react";
+import { Heart, Smile, Check, Star, TrendingUp, Globe, DollarSign } from "lucide-react";
 import type { Property, Agent } from "@shared/schema";
 
 export default function Home() {
@@ -48,10 +48,19 @@ export default function Home() {
       <section className="bg-gradient-to-br from-blue-50 to-indigo-100 py-16 lg:py-24">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center">
-            <div className="flex justify-center space-x-4 mb-8">
-              <img src="https://images.unsplash.com/photo-1560472354-5d14d7ed2e4b?ixlib=rb-4.0.3&auto=format&fit=crop&w=60&h=40" alt="Bloomberg" className="h-8 opacity-60" />
-              <img src="https://images.unsplash.com/photo-1560472354-5d14d7ed2e4b?ixlib=rb-4.0.3&auto=format&fit=crop&w=60&h=40" alt="Global News" className="h-8 opacity-60" />
-              <img src="https://images.unsplash.com/photo-1560472354-5d14d7ed2e4b?ixlib=rb-4.0.3&auto=format&fit=crop&w=60&h=40" alt="Yahoo" className="h-8 opacity-60" />
+            <div className="flex justify-center items-center space-x-8 mb-8">
+              <div className="flex items-center opacity-60">
+                <TrendingUp className="h-8 w-8 text-blue-600" />
+                <span className="ml-2 text-lg font-semibold text-gray-700">Bloomberg</span>
+              </div>
+              <div className="flex items-center opacity-60">
+                <Globe className="h-8 w-8 text-red-600" />
+                <span className="ml-2 text-lg font-semibold text-gray-700">Global News</span>
+              </div>
+              <div className="flex items-center opacity-60">
+                <DollarSign className="h-8 w-8 text-purple-600" />
+                <span className="ml-2 text-lg font-semibold text-gray-700">Yahoo Finance</span>
+              </div>
             </div>
             
             <h1 className="text-4xl md:text-6xl font-bold text-gray-900 mb-6">
