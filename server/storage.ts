@@ -79,10 +79,10 @@ export class MemStorage implements IStorage {
         lastName: "Daniel",
         email: "joshua.daniel@down.ca",
         phone: "+1-416-555-0100",
-        profileImageUrl: "/attached_assets/Untitled design (1)_1759139203666.jpg",
-        title: "CEO",
+        profileImageUrl: "/attached_assets/Untitled design (1)_1759140050454.jpg",
+        title: "CEO & REALTOR",
         experience: 12,
-        regions: ["Toronto", "GTA", "Ontario"],
+        regions: ["Vancouver"],
         bio: "Former Amazon executive leveraging AI and technology to revolutionize real estate. 12+ years of experience building scalable platforms and leading high-performance teams."
       },
       {
@@ -90,10 +90,10 @@ export class MemStorage implements IStorage {
         lastName: "W",
         email: "syl.w@down.ca",
         phone: "+1-416-555-0101",
-        profileImageUrl: "https://images.unsplash.com/photo-1560250097-0b93528c311a?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&h=150&q=80",
+        profileImageUrl: "S_LOGO",
         title: "Co-Founder",
         experience: 11,
-        regions: ["Toronto", "Vancouver", "Montreal"],
+        regions: ["Vancouver"],
         bio: "Innovative leader with 11+ years in tech and real estate. Former Amazon strategist focused on AI-powered customer experiences and market disruption."
       },
       {

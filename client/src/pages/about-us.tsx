@@ -14,13 +14,13 @@ import {
   Target,
   Lightbulb
 } from "lucide-react";
-import joshuaImage from "@assets/Untitled design (1)_1759139203666.jpg";
+import joshuaImage from "@assets/Untitled design (1)_1759140050454.jpg";
 
 export default function AboutUs() {
   const leadership = [
     {
       name: "Joshua Daniel",
-      title: "Chief Executive Officer",
+      title: "Chief Executive Officer & REALTOR",
       image: joshuaImage,
       experience: "12+ years",
       background: "Former Amazon Senior Director",
@@ -30,7 +30,7 @@ export default function AboutUs() {
     {
       name: "Syl W",
       title: "Co-Founder & Chief Technology Officer",
-      image: "https://images.unsplash.com/photo-1560250097-0b93528c311a?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&h=300&q=80",
+      image: null, // Will render S logo instead
       experience: "11+ years", 
       background: "Former Amazon Principal Engineer",
       description: "Technology innovator with extensive experience building AI systems at Amazon scale. Syl architected recommendation engines serving millions of users and now applies this expertise to transform property discovery and matching.",
@@ -168,11 +168,17 @@ export default function AboutUs() {
               <Card key={index} className="overflow-hidden shadow-lg">
                 <div className="md:flex">
                   <div className="md:w-1/3">
-                    <img 
-                      src={leader.image} 
-                      alt={leader.name}
-                      className="w-full h-64 md:h-full object-cover"
-                    />
+                    {leader.image ? (
+                      <img 
+                        src={leader.image} 
+                        alt={leader.name}
+                        className="w-full h-64 md:h-full object-cover"
+                      />
+                    ) : (
+                      <div className="w-full h-64 md:h-full bg-primary flex items-center justify-center">
+                        <span className="text-6xl font-bold text-white">S</span>
+                      </div>
+                    )}
                   </div>
                   <div className="md:w-2/3 p-6">
                     <div className="flex items-center mb-3">

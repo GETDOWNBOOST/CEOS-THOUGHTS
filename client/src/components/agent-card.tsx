@@ -17,11 +17,17 @@ export default function AgentCard({ agent }: AgentCardProps) {
   return (
     <Card className="hover:shadow-lg transition-shadow">
       <CardContent className="p-6 text-center">
-        <img 
-          src={agent.profileImageUrl || "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&h=150&q=80"} 
-          alt={`${agent.firstName} ${agent.lastName}`}
-          className="w-24 h-24 rounded-full mx-auto mb-4 object-cover"
-        />
+        {agent.profileImageUrl === "S_LOGO" ? (
+          <div className="w-24 h-24 rounded-full mx-auto mb-4 bg-primary flex items-center justify-center">
+            <span className="text-2xl font-bold text-white">S</span>
+          </div>
+        ) : (
+          <img 
+            src={agent.profileImageUrl || "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&h=150&q=80"} 
+            alt={`${agent.firstName} ${agent.lastName}`}
+            className="w-24 h-24 rounded-full mx-auto mb-4 object-cover"
+          />
+        )}
         <h3 className="font-semibold text-lg mb-1">
           {agent.firstName} {agent.lastName}
         </h3>
