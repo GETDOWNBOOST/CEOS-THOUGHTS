@@ -30,22 +30,16 @@ export default function Footer() {
             <h4 className="font-semibold mb-4">Find a Home</h4>
             <ul className="space-y-2 text-gray-300">
               <li>
-                <Link href="/search">
-                  <a className="hover:text-white transition-colors">Browse Homes</a>
-                </Link>
+                <Link href="/search" className="hover:text-white transition-colors">Browse Homes</Link>
               </li>
               <li>
-                <Link href="/pre-qualification">
-                  <a className="hover:text-white transition-colors">How Much Can I Afford?</a>
-                </Link>
+                <Link href="/affordability" className="hover:text-white transition-colors">How Much Can I Afford?</Link>
               </li>
               <li>
-                <Link href="/pre-qualification">
-                  <a className="hover:text-white transition-colors">Mortgage Pre-Qualification</a>
-                </Link>
+                <Link href="/pre-qualification" className="hover:text-white transition-colors">Mortgage Pre-Qualification</Link>
               </li>
               <li>
-                <a href="#" className="hover:text-white transition-colors">Current Mortgage Rates</a>
+                <Link href="/mortgage-rates" className="hover:text-white transition-colors">Current Mortgage Rates</Link>
               </li>
             </ul>
           </div>
@@ -54,20 +48,16 @@ export default function Footer() {
             <h4 className="font-semibold mb-4">Buy a Home</h4>
             <ul className="space-y-2 text-gray-300">
               <li>
-                <Link href="/pre-qualification">
-                  <a className="hover:text-white transition-colors">Down Payment Boost Program</a>
-                </Link>
+                <Link href="/down-payment-boost" className="hover:text-white transition-colors">Down Payment Boost Program</Link>
               </li>
               <li>
-                <a href="#" className="hover:text-white transition-colors">How it Works</a>
+                <Link href="/how-it-works" className="hover:text-white transition-colors">How it Works</Link>
               </li>
               <li>
-                <Link href="/pre-qualification">
-                  <a className="hover:text-white transition-colors">Qualify for Cash Back</a>
-                </Link>
+                <Link href="/pre-qualification" className="hover:text-white transition-colors">Qualify for Cash Back</Link>
               </li>
               <li>
-                <a href="#" className="hover:text-white transition-colors">Case Studies</a>
+                <Link href="/fire-sale" className="hover:text-white transition-colors">Fire Sale Properties</Link>
               </li>
             </ul>
           </div>
@@ -76,20 +66,16 @@ export default function Footer() {
             <h4 className="font-semibold mb-4">Tools & Resources</h4>
             <ul className="space-y-2 text-gray-300">
               <li>
-                <a href="#" className="hover:text-white transition-colors">Mortgage Calculator</a>
+                <Link href="/affordability" className="hover:text-white transition-colors">Mortgage Calculator</Link>
               </li>
               <li>
-                <Link href="/valuation">
-                  <a className="hover:text-white transition-colors">Home Valuation</a>
-                </Link>
+                <Link href="/valuation" className="hover:text-white transition-colors">Home Valuation</Link>
               </li>
               <li>
-                <a href="#" className="hover:text-white transition-colors">Affordability Map</a>
+                <Link href="/affordability-map" className="hover:text-white transition-colors">Affordability Map</Link>
               </li>
               <li>
-                <Link href="/agents">
-                  <a className="hover:text-white transition-colors">Contact Us</a>
-                </Link>
+                <Link href="/agents" className="hover:text-white transition-colors">Contact Us</Link>
               </li>
             </ul>
           </div>

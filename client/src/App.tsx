@@ -11,9 +11,13 @@ import PreQualification from "@/pages/pre-qualification";
 import Agents from "@/pages/agents";
 import PropertyDetails from "@/pages/property-details";
 import Affordability from "@/pages/affordability";
+import AffordabilityMap from "@/pages/affordability-map";
 import AIRecommendations from "@/pages/ai-recommendations";
 import AboutUs from "@/pages/about-us";
 import FireSale from "@/pages/fire-sale";
+import MortgageRates from "@/pages/mortgage-rates";
+import HowItWorks from "@/pages/how-it-works";
+import DownPaymentBoost from "@/pages/down-payment-boost";
 
 function Router() {
   return (
@@ -22,6 +26,10 @@ function Router() {
       <Route path="/about" component={AboutUs} />
       <Route path="/search" component={PropertySearch} />
       <Route path="/affordability" component={Affordability} />
+      <Route path="/affordability-map" component={AffordabilityMap} />
+      <Route path="/mortgage-rates" component={MortgageRates} />
+      <Route path="/how-it-works" component={HowItWorks} />
+      <Route path="/down-payment-boost" component={DownPaymentBoost} />
       <Route path="/ai-recommendations" component={AIRecommendations} />
       <Route path="/fire-sale" component={FireSale} />
       <Route path="/valuation" component={Valuation} />
