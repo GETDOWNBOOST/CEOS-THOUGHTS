@@ -157,7 +157,7 @@ export default function PropertyRecommendations({ userId = "demo-user", classNam
                     <CardContent className="p-4">
                       <h4 className="font-semibold text-sm mb-2">Why this matches you:</h4>
                       <div className="space-y-1">
-                        {recommendation.reasons.slice(0, 3).map((reason: string, index: number) => (
+                        {recommendation.reasons?.slice(0, 3).map((reason: string, index: number) => (
                           <div key={index} className="flex items-center gap-2">
                             <div className="w-1.5 h-1.5 bg-primary rounded-full"></div>
                             <span className="text-xs text-gray-700">{reason}</span>

@@ -15,10 +15,10 @@ import type { Prequalification } from "@shared/schema";
 export default function PreQualification() {
   const [currentStep, setCurrentStep] = useState(1);
   const [formData, setFormData] = useState({
-    annualIncome: "",
-    monthlyDebts: "",
-    downPaymentAvailable: "",
-    employmentStatus: ""
+    annualIncome: "85000",
+    monthlyDebts: "1200",
+    downPaymentAvailable: "75000",
+    employmentStatus: "Full-time Employee"
   });
   const [qualification, setQualification] = useState<Prequalification | null>(null);
   const { toast } = useToast();
@@ -152,7 +152,10 @@ export default function PreQualification() {
                             value={formData.annualIncome}
                             onChange={(e) => setFormData(prev => ({ ...prev, annualIncome: e.target.value }))}
                             className="mt-2"
+                            data-testid="input-annual-income"
+                            required
                           />
+                          <p className="text-xs text-gray-500 mt-1">Your total annual household income before taxes</p>
                         </div>
                         
                         <div>
@@ -160,11 +163,14 @@ export default function PreQualification() {
                           <Input
                             id="monthlyDebts"
                             type="number"
-                            placeholder="800"
+                            placeholder="1200"
                             value={formData.monthlyDebts}
                             onChange={(e) => setFormData(prev => ({ ...prev, monthlyDebts: e.target.value }))}
                             className="mt-2"
+                            data-testid="input-monthly-debts"
+                            required
                           />
+                          <p className="text-xs text-gray-500 mt-1">Total monthly debt payments (car loans, credit cards, student loans)</p>
                         </div>
                         
                         <div>
@@ -172,11 +178,14 @@ export default function PreQualification() {
                           <Input
                             id="downPaymentAvailable"
                             type="number"
-                            placeholder="50000"
+                            placeholder="75000"
                             value={formData.downPaymentAvailable}
                             onChange={(e) => setFormData(prev => ({ ...prev, downPaymentAvailable: e.target.value }))}
                             className="mt-2"
+                            data-testid="input-down-payment"
+                            required
                           />
+                          <p className="text-xs text-gray-500 mt-1">How much you have saved for your down payment</p>
                         </div>
                         
                         <div>
@@ -185,7 +194,7 @@ export default function PreQualification() {
                             value={formData.employmentStatus} 
                             onValueChange={(value) => setFormData(prev => ({ ...prev, employmentStatus: value }))}
                           >
-                            <SelectTrigger className="mt-2">
+                            <SelectTrigger className="mt-2" data-testid="select-employment">
                               <SelectValue placeholder="Select employment status" />
                             </SelectTrigger>
                             <SelectContent>
@@ -195,6 +204,7 @@ export default function PreQualification() {
                               <SelectItem value="Contract">Contract</SelectItem>
                             </SelectContent>
                           </Select>
+                          <p className="text-xs text-gray-500 mt-1">Your current employment situation</p>
                         </div>
                       </div>
                     </div>
@@ -243,9 +253,13 @@ export default function PreQualification() {
                         type="submit" 
                         className="w-full mt-6" 
                         disabled={qualificationMutation.isPending}
+                        data-testid="button-submit-prequalification"
                       >
-                        {qualificationMutation.isPending ? "Processing..." : "Continue Application"}
+                        {qualificationMutation.isPending ? "Processing..." : "Get My Pre-Qualification"}
                       </Button>
+                      <p className="text-xs text-center text-gray-500 mt-2">
+                        This is a soft credit check and won't impact your credit score
+                      </p>
                     </div>
                   </div>
                 </form>
@@ -304,13 +318,17 @@ export default function PreQualification() {
                     </div>
 
                     <div className="space-y-4">
-                      <Button size="lg" className="w-full md:w-auto">
-                        Start House Hunting
-                      </Button>
-                      <div>
-                        <Button variant="outline" className="w-full md:w-auto">
-                          Talk to an Agent
+                      <a href="/search">
+                        <Button size="lg" className="w-full md:w-auto" data-testid="button-start-hunting">
+                          Start House Hunting
                         </Button>
+                      </a>
+                      <div>
+                        <a href="/agents">
+                          <Button variant="outline" className="w-full md:w-auto" data-testid="button-talk-agent">
+                            Talk to an Agent
+                          </Button>
+                        </a>
                       </div>
                     </div>
                   </div>
