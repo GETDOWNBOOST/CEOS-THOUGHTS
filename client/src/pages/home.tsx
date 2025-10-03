@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Link } from "wouter";
-import { Heart, Smile, Check, Star, TrendingUp, Globe, DollarSign, Play, Award, TrendingDown } from "lucide-react";
+import { Heart, Smile, Check, Star, TrendingUp, Globe, DollarSign, Play, Award, TrendingDown, Clock, CalendarCheck, Users } from "lucide-react";
 import type { Property, Agent } from "@shared/schema";
 
 export default function Home() {
@@ -168,37 +168,31 @@ export default function Home() {
           </div>
 
           <div className="grid md:grid-cols-3 gap-8">
-            <Card className="shadow-lg">
+            <Card className="shadow-lg hover:shadow-xl transition-shadow">
               <CardContent className="p-8 text-center">
-                <img 
-                  src="https://images.unsplash.com/photo-1560472354-b33ff0c44a43?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=250" 
-                  alt="Pre-approval process" 
-                  className="w-full h-48 object-cover rounded-lg mb-6"
-                />
+                <div className="bg-gradient-to-br from-blue-100 to-blue-200 rounded-full w-20 h-20 flex items-center justify-center mx-auto mb-6">
+                  <Clock className="w-10 h-10 text-primary" />
+                </div>
                 <h3 className="text-xl font-semibold mb-4">Get Pre-Approved in 24hr</h3>
                 <p className="text-gray-600">We partner with top lenders to show you what you can afford — within a day, not weeks.</p>
               </CardContent>
             </Card>
 
-            <Card className="shadow-lg">
+            <Card className="shadow-lg hover:shadow-xl transition-shadow">
               <CardContent className="p-8 text-center">
-                <img 
-                  src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=250" 
-                  alt="Professional realtor" 
-                  className="w-full h-48 object-cover rounded-lg mb-6"
-                />
+                <div className="bg-gradient-to-br from-green-100 to-green-200 rounded-full w-20 h-20 flex items-center justify-center mx-auto mb-6">
+                  <Users className="w-10 h-10 text-green-700" />
+                </div>
                 <h3 className="text-xl font-semibold mb-4">REALTORS® Built for Buyers</h3>
                 <p className="text-gray-600">Our agents are salaried — not commission-driven. You move at your pace, with real guidance.</p>
               </CardContent>
             </Card>
 
-            <Card className="shadow-lg">
+            <Card className="shadow-lg hover:shadow-xl transition-shadow">
               <CardContent className="p-8 text-center">
-                <img 
-                  src="https://images.unsplash.com/photo-1560472354-b33ff0c44a43?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=250" 
-                  alt="Property showing schedule" 
-                  className="w-full h-48 object-cover rounded-lg mb-6"
-                />
+                <div className="bg-gradient-to-br from-purple-100 to-purple-200 rounded-full w-20 h-20 flex items-center justify-center mx-auto mb-6">
+                  <CalendarCheck className="w-10 h-10 text-purple-700" />
+                </div>
                 <h3 className="text-xl font-semibold mb-4">Showings On Your Schedule</h3>
                 <p className="text-gray-600">Browse homes and book showings instantly — on your time, not your agent's.</p>
               </CardContent>
