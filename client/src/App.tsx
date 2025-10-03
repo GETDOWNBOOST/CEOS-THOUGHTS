@@ -18,6 +18,7 @@ import FireSale from "@/pages/fire-sale";
 import MortgageRates from "@/pages/mortgage-rates";
 import HowItWorks from "@/pages/how-it-works";
 import DownPaymentBoost from "@/pages/down-payment-boost";
+import Seller from "@/pages/seller";
 
 function Router() {
   return (
@@ -33,6 +34,7 @@ function Router() {
       <Route path="/ai-recommendations" component={AIRecommendations} />
       <Route path="/fire-sale" component={FireSale} />
       <Route path="/valuation" component={Valuation} />
+      <Route path="/seller" component={Seller} />
       <Route path="/pre-qualification" component={PreQualification} />
       <Route path="/agents" component={Agents} />
       <Route path="/property/:id" component={PropertyDetails} />

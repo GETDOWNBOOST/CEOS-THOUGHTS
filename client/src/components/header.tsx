@@ -33,7 +33,7 @@ export default function Header() {
                 <Link href="/pre-qualification" className="text-gray-900 hover:text-primary px-3 py-2 text-sm font-medium transition-colors">
                   Buy
                 </Link>
-                <Link href="/valuation" className="text-gray-900 hover:text-primary px-3 py-2 text-sm font-medium transition-colors">
+                <Link href="/seller" className="text-gray-900 hover:text-primary px-3 py-2 text-sm font-medium transition-colors">
                   Sell
                 </Link>
                 <Link href="/agents" className="text-gray-900 hover:text-primary px-3 py-2 text-sm font-medium transition-colors">
@@ -83,7 +83,7 @@ export default function Header() {
             <Link href="/pre-qualification" className="block px-3 py-2 text-base font-medium text-gray-900 hover:text-primary transition-colors">
               Buy
             </Link>
-            <Link href="/valuation" className="block px-3 py-2 text-base font-medium text-gray-900 hover:text-primary transition-colors">
+            <Link href="/seller" className="block px-3 py-2 text-base font-medium text-gray-900 hover:text-primary transition-colors">
               Sell
             </Link>
             <Link href="/agents" className="block px-3 py-2 text-base font-medium text-gray-900 hover:text-primary transition-colors">
