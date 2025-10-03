@@ -19,7 +19,7 @@ export default function PropertySearch() {
     propertyType: string;
     bedrooms?: number;
   }>({
-    city: "Toronto",
+    city: "Vancouver",
     priceMin: undefined,
     priceMax: undefined,
     propertyType: "All Types",
@@ -77,7 +77,7 @@ export default function PropertySearch() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
             <h1 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
-              AI-Powered Home Search
+              Search for Homes Across BC
             </h1>
             <p className="text-xl text-gray-600">
               Swipe through properties tailored to your preferences
@@ -98,10 +98,14 @@ export default function PropertySearch() {
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent>
-                      <SelectItem value="Toronto">Toronto, ON</SelectItem>
-                      <SelectItem value="Vancouver">Vancouver, BC</SelectItem>
-                      <SelectItem value="Montreal">Montreal, QC</SelectItem>
-                      <SelectItem value="Calgary">Calgary, AB</SelectItem>
+                      <SelectItem value="Vancouver">Vancouver</SelectItem>
+                      <SelectItem value="Burnaby">Burnaby</SelectItem>
+                      <SelectItem value="Surrey">Surrey</SelectItem>
+                      <SelectItem value="Coquitlam">Coquitlam</SelectItem>
+                      <SelectItem value="North Vancouver">North Vancouver</SelectItem>
+                      <SelectItem value="West Vancouver">West Vancouver</SelectItem>
+                      <SelectItem value="Richmond">Richmond</SelectItem>
+                      <SelectItem value="New Westminster">New Westminster</SelectItem>
                     </SelectContent>
                   </Select>
                 </div>
