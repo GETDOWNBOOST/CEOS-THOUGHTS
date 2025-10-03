@@ -69,7 +69,7 @@ export default function Home() {
             </h1>
             
             <p className="text-xl md:text-2xl text-gray-600 mb-8 max-w-3xl mx-auto">
-              Get rewarded with up to <span className="font-semibold text-accent">$25,000</span> towards your home purchase — straight from our commission.
+              Get rewarded with up to <span className="font-semibold text-blue-900">$25,000</span> towards your home purchase — straight from our commission.
             </p>
             
             <Link href="/pre-qualification">

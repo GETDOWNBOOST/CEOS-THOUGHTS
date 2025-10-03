@@ -5,10 +5,10 @@ import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 
 export default function MortgageCalculator() {
-  const [homePrice, setHomePrice] = useState(650000);
-  const [downPayment, setDownPayment] = useState(65000);
-  const [interestRate, setInterestRate] = useState(6.25);
-  const [loanTerm, setLoanTerm] = useState(25);
+  const [homePrice, setHomePrice] = useState(1000000);
+  const [downPayment, setDownPayment] = useState(100000);
+  const [interestRate, setInterestRate] = useState(3.5);
+  const [loanTerm, setLoanTerm] = useState(30);
 
   const calculatePayment = () => {
     const principal = homePrice - downPayment;

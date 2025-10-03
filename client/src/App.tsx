@@ -13,6 +13,7 @@ import PropertyDetails from "@/pages/property-details";
 import Affordability from "@/pages/affordability";
 import AIRecommendations from "@/pages/ai-recommendations";
 import AboutUs from "@/pages/about-us";
+import FireSale from "@/pages/fire-sale";
 
 function Router() {
   return (
@@ -22,6 +23,7 @@ function Router() {
       <Route path="/search" component={PropertySearch} />
       <Route path="/affordability" component={Affordability} />
       <Route path="/ai-recommendations" component={AIRecommendations} />
+      <Route path="/fire-sale" component={FireSale} />
       <Route path="/valuation" component={Valuation} />
       <Route path="/pre-qualification" component={PreQualification} />
       <Route path="/agents" component={Agents} />

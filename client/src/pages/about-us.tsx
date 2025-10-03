@@ -317,7 +317,7 @@ export default function AboutUs() {
               </Button>
             </Link>
             <Link href="/ai-recommendations">
-              <Button size="lg" variant="outline" className="text-lg px-8 py-4 border-white text-white hover:bg-white hover:text-primary">
+              <Button size="lg" className="text-lg px-8 py-4">
                 Try AI Matching
               </Button>
             </Link>

@@ -22,11 +22,11 @@ interface AffordabilityResults {
 
 export default function EnhancedAffordabilityCalculator() {
   const [, setLocation] = useLocation();
-  const [income, setIncome] = useState(80000);
-  const [downPaymentSavings, setDownPaymentSavings] = useState(50000);
-  const [monthlyDebts, setMonthlyDebts] = useState(800);
-  const [interestRate] = useState(3.99); // Default rate with Down's partner
-  const [loanTerm] = useState(25);
+  const [income, setIncome] = useState(120000);
+  const [downPaymentSavings, setDownPaymentSavings] = useState(100000);
+  const [monthlyDebts, setMonthlyDebts] = useState(1200);
+  const [interestRate] = useState(3.5); // Default rate with Down's partner
+  const [loanTerm] = useState(30);
 
   const calculateAffordability = (): AffordabilityResults => {
     const grossMonthlyIncome = income / 12;

@@ -39,6 +39,9 @@ export default function Header() {
                 <Link href="/agents" className="text-gray-900 hover:text-primary px-3 py-2 text-sm font-medium transition-colors">
                   Agents
                 </Link>
+                <Link href="/fire-sale" className="text-red-600 hover:text-red-700 px-3 py-2 text-sm font-bold transition-colors">
+                  🔥 Fire Sale
+                </Link>
               </div>
             </div>
           </div>
@@ -85,6 +88,9 @@ export default function Header() {
             </Link>
             <Link href="/agents" className="block px-3 py-2 text-base font-medium text-gray-900 hover:text-primary transition-colors">
               Agents
+            </Link>
+            <Link href="/fire-sale" className="block px-3 py-2 text-base font-bold text-red-600 hover:text-red-700 transition-colors">
+              🔥 Fire Sale
             </Link>
             <div className="border-t pt-4 pb-3">
               <a href="tel:+18444389696" className="block px-3 py-2 text-base font-medium text-primary">
