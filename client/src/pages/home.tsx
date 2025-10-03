@@ -6,8 +6,9 @@ import AgentCard from "@/components/agent-card";
 import MortgageCalculator from "@/components/mortgage-calculator";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Link } from "wouter";
-import { Heart, Smile, Check, Star, TrendingUp, Globe, DollarSign } from "lucide-react";
+import { Heart, Smile, Check, Star, TrendingUp, Globe, DollarSign, Play, Award, TrendingDown } from "lucide-react";
 import type { Property, Agent } from "@shared/schema";
 
 export default function Home() {
@@ -48,18 +49,34 @@ export default function Home() {
       <section className="bg-gradient-to-br from-blue-50 to-indigo-100 py-16 lg:py-24">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center">
-            <div className="flex justify-center items-center space-x-8 mb-8">
-              <div className="flex items-center opacity-60">
-                <TrendingUp className="h-8 w-8 text-blue-600" />
-                <span className="ml-2 text-lg font-semibold text-gray-700">Bloomberg</span>
-              </div>
-              <div className="flex items-center opacity-60">
-                <Globe className="h-8 w-8 text-red-600" />
-                <span className="ml-2 text-lg font-semibold text-gray-700">Global News</span>
-              </div>
-              <div className="flex items-center opacity-60">
-                <DollarSign className="h-8 w-8 text-purple-600" />
-                <span className="ml-2 text-lg font-semibold text-gray-700">Yahoo Finance</span>
+            <div className="mb-6">
+              <p className="text-sm font-semibold text-gray-500 uppercase tracking-wide mb-4">As Featured On</p>
+              <div className="flex flex-wrap justify-center items-center gap-8">
+                <div className="grayscale opacity-60 hover:grayscale-0 hover:opacity-100 transition-all">
+                  <svg width="140" height="30" viewBox="0 0 140 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <text x="0" y="20" fontFamily="Arial, sans-serif" fontSize="18" fontWeight="bold" fill="#1E3A8A">Bloomberg</text>
+                  </svg>
+                </div>
+                <div className="grayscale opacity-60 hover:grayscale-0 hover:opacity-100 transition-all">
+                  <svg width="140" height="30" viewBox="0 0 140 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <text x="0" y="20" fontFamily="Georgia, serif" fontSize="16" fontWeight="bold" fill="#000">The New York Times</text>
+                  </svg>
+                </div>
+                <div className="grayscale opacity-60 hover:grayscale-0 hover:opacity-100 transition-all">
+                  <svg width="80" height="30" viewBox="0 0 80 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <text x="0" y="20" fontFamily="Arial, sans-serif" fontSize="18" fontWeight="bold" fill="#E31B23">CP24</text>
+                  </svg>
+                </div>
+                <div className="grayscale opacity-60 hover:grayscale-0 hover:opacity-100 transition-all">
+                  <svg width="120" height="30" viewBox="0 0 120 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <text x="0" y="20" fontFamily="Arial, sans-serif" fontSize="16" fontWeight="bold" fill="#0F1419">Global News</text>
+                  </svg>
+                </div>
+                <div className="grayscale opacity-60 hover:grayscale-0 hover:opacity-100 transition-all">
+                  <svg width="120" height="30" viewBox="0 0 120 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <text x="0" y="20" fontFamily="Arial, sans-serif" fontSize="18" fontWeight="bold" fill="#720E9E">Yahoo Finance</text>
+                  </svg>
+                </div>
               </div>
             </div>
             
@@ -241,6 +258,261 @@ export default function Home() {
 
       {/* Mortgage Calculator */}
       <MortgageCalculator />
+
+      {/* Video Interview Section */}
+      <section className="py-16 bg-gradient-to-br from-gray-900 to-gray-800 text-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid md:grid-cols-2 gap-12 items-center">
+            <div>
+              <h2 className="text-3xl md:text-4xl font-bold mb-6">See How Down Works</h2>
+              <p className="text-xl text-gray-300 mb-8">
+                Watch Joshua Daniel, CEO & REALTOR®, explain how our Down Payment Boost program helps BC homebuyers get into their dream homes faster.
+              </p>
+              <div className="space-y-4">
+                <div className="flex items-start">
+                  <Check className="h-6 w-6 text-green-400 mt-1 mr-3 flex-shrink-0" />
+                  <p className="text-gray-300">Up to $25,000 towards your down payment</p>
+                </div>
+                <div className="flex items-start">
+                  <Check className="h-6 w-6 text-green-400 mt-1 mr-3 flex-shrink-0" />
+                  <p className="text-gray-300">No repayment required, ever</p>
+                </div>
+                <div className="flex items-start">
+                  <Check className="h-6 w-6 text-green-400 mt-1 mr-3 flex-shrink-0" />
+                  <p className="text-gray-300">Professional salaried agents focused on your success</p>
+                </div>
+              </div>
+            </div>
+            <div className="relative">
+              <div className="aspect-video bg-gray-700 rounded-xl overflow-hidden shadow-2xl relative group cursor-pointer" data-testid="video-player">
+                <img 
+                  src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=450" 
+                  alt="CEO Interview" 
+                  className="w-full h-full object-cover"
+                />
+                <div className="absolute inset-0 bg-black bg-opacity-40 flex items-center justify-center group-hover:bg-opacity-30 transition-all">
+                  <div className="bg-white rounded-full p-6 group-hover:scale-110 transition-transform">
+                    <Play className="h-12 w-12 text-primary" fill="currentColor" />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Rewards Graph Section */}
+      <section className="py-16 bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-12">
+            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">How Agent Rewards Work</h2>
+            <p className="text-xl text-gray-600">Our agents are incentivized to find you the best deal — not the highest commission</p>
+          </div>
+          
+          <div className="grid md:grid-cols-2 gap-12 items-center">
+            <div>
+              <Card className="p-8 bg-gradient-to-br from-blue-50 to-indigo-50 border-2 border-blue-200">
+                <div className="space-y-6">
+                  <div>
+                    <div className="flex justify-between items-center mb-2">
+                      <span className="text-sm font-semibold text-gray-700">Base Salary</span>
+                      <span className="text-sm font-bold text-primary">$75,000/year</span>
+                    </div>
+                    <div className="w-full bg-gray-200 rounded-full h-3">
+                      <div className="bg-primary h-3 rounded-full" style={{width: '60%'}}></div>
+                    </div>
+                  </div>
+                  <div>
+                    <div className="flex justify-between items-center mb-2">
+                      <span className="text-sm font-semibold text-gray-700">Client Satisfaction Bonus</span>
+                      <span className="text-sm font-bold text-green-600">Up to $30,000</span>
+                    </div>
+                    <div className="w-full bg-gray-200 rounded-full h-3">
+                      <div className="bg-green-500 h-3 rounded-full" style={{width: '80%'}}></div>
+                    </div>
+                  </div>
+                  <div>
+                    <div className="flex justify-between items-center mb-2">
+                      <span className="text-sm font-semibold text-gray-700">Traditional Commission</span>
+                      <span className="text-sm font-bold text-red-600 line-through">$0</span>
+                    </div>
+                    <div className="w-full bg-gray-200 rounded-full h-3">
+                      <div className="bg-red-500 h-3 rounded-full" style={{width: '0%'}}></div>
+                    </div>
+                  </div>
+                </div>
+              </Card>
+            </div>
+            <div className="space-y-6">
+              <div className="flex items-start">
+                <Award className="h-8 w-8 text-primary mt-1 mr-4 flex-shrink-0" />
+                <div>
+                  <h3 className="text-lg font-semibold mb-2">Paid for Performance, Not Sales Pressure</h3>
+                  <p className="text-gray-600">Our agents earn bonuses based on your satisfaction, not their commission split.</p>
+                </div>
+              </div>
+              <div className="flex items-start">
+                <TrendingDown className="h-8 w-8 text-green-600 mt-1 mr-4 flex-shrink-0" />
+                <div>
+                  <h3 className="text-lg font-semibold mb-2">Lower Price = Bigger Boost for You</h3>
+                  <p className="text-gray-600">When you pay less, you save more on your down payment boost.</p>
+                </div>
+              </div>
+              <div className="flex items-start">
+                <Heart className="h-8 w-8 text-red-500 mt-1 mr-4 flex-shrink-0" />
+                <div>
+                  <h3 className="text-lg font-semibold mb-2">Win-Win Partnership</h3>
+                  <p className="text-gray-600">Your success is our success. We're aligned with your goals, not the seller's.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Success Stories with Check Images */}
+      <section className="py-16 bg-gradient-to-br from-green-50 to-emerald-100">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-12">
+            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Real Buyers. Real Savings.</h2>
+            <p className="text-xl text-gray-600">See how much BC homebuyers saved with our Down Payment Boost</p>
+          </div>
+
+          <div className="grid md:grid-cols-3 gap-8">
+            <Card className="overflow-hidden">
+              <div className="relative">
+                <img 
+                  src="https://images.unsplash.com/photo-1560250097-0b93528c311a?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&h=400" 
+                  alt="Happy homebuyer with check" 
+                  className="w-full h-64 object-cover"
+                />
+                <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black to-transparent p-6">
+                  <div className="text-white">
+                    <p className="text-3xl font-bold mb-1">$18,500</p>
+                    <p className="text-sm">Sarah & Michael • Vancouver</p>
+                  </div>
+                </div>
+              </div>
+              <CardContent className="p-6">
+                <p className="text-gray-600">"We couldn't believe it when we got the check. $18,500 made all the difference for our first home!"</p>
+              </CardContent>
+            </Card>
+
+            <Card className="overflow-hidden">
+              <div className="relative">
+                <img 
+                  src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&h=400" 
+                  alt="Excited homebuyer holding check" 
+                  className="w-full h-64 object-cover"
+                />
+                <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black to-transparent p-6">
+                  <div className="text-white">
+                    <p className="text-3xl font-bold mb-1">$22,000</p>
+                    <p className="text-sm">Jennifer • Burnaby</p>
+                  </div>
+                </div>
+              </div>
+              <CardContent className="p-6">
+                <p className="text-gray-600">"Down helped me achieve my dream of homeownership. The boost covered my closing costs and then some!"</p>
+              </CardContent>
+            </Card>
+
+            <Card className="overflow-hidden">
+              <div className="relative">
+                <img 
+                  src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&h=400" 
+                  alt="Family celebrating with check" 
+                  className="w-full h-64 object-cover"
+                />
+                <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black to-transparent p-6">
+                  <div className="text-white">
+                    <p className="text-3xl font-bold mb-1">$25,000</p>
+                    <p className="text-sm">David & Lisa • Surrey</p>
+                  </div>
+                </div>
+              </div>
+              <CardContent className="p-6">
+                <p className="text-gray-600">"Maximum boost! We used it to upgrade to a bigger home for our growing family."</p>
+              </CardContent>
+            </Card>
+          </div>
+        </div>
+      </section>
+
+      {/* FAQ Section */}
+      <section className="py-16 bg-white">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-12">
+            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Frequently Asked Questions</h2>
+            <p className="text-xl text-gray-600">Everything you need to know about the Down Payment Boost</p>
+          </div>
+
+          <Accordion type="single" collapsible className="w-full space-y-4" data-testid="faq-accordion">
+            <AccordionItem value="item-1" className="border rounded-lg px-6">
+              <AccordionTrigger className="text-left font-semibold hover:no-underline" data-testid="faq-trigger-1">
+                How much money can I get with the Down Payment Boost?
+              </AccordionTrigger>
+              <AccordionContent className="text-gray-600" data-testid="faq-content-1">
+                You can receive up to 1.5% of the purchase price, up to a maximum of $25,000. For example, on a $1,000,000 home, you could receive $15,000. The exact amount depends on the property value and our commission structure.
+              </AccordionContent>
+            </AccordionItem>
+
+            <AccordionItem value="item-2" className="border rounded-lg px-6">
+              <AccordionTrigger className="text-left font-semibold hover:no-underline" data-testid="faq-trigger-2">
+                Do I have to pay back the Down Payment Boost?
+              </AccordionTrigger>
+              <AccordionContent className="text-gray-600" data-testid="faq-content-2">
+                No! There is absolutely no repayment required. This is not a loan or second mortgage. It's our way of sharing our commission with you, and you keep 100% ownership of your home. You never have to pay us back, even if you sell the property.
+              </AccordionContent>
+            </AccordionItem>
+
+            <AccordionItem value="item-3" className="border rounded-lg px-6">
+              <AccordionTrigger className="text-left font-semibold hover:no-underline" data-testid="faq-trigger-3">
+                When do I receive the money?
+              </AccordionTrigger>
+              <AccordionContent className="text-gray-600" data-testid="faq-content-3">
+                You'll receive your Down Payment Boost approximately 2 weeks before your closing date. This gives you time to coordinate with your lender and ensures the funds are available when you need them most.
+              </AccordionContent>
+            </AccordionItem>
+
+            <AccordionItem value="item-4" className="border rounded-lg px-6">
+              <AccordionTrigger className="text-left font-semibold hover:no-underline" data-testid="faq-trigger-4">
+                Can I use Down for any property in BC?
+              </AccordionTrigger>
+              <AccordionContent className="text-gray-600" data-testid="faq-content-4">
+                Yes! We serve all major BC markets including Vancouver, Burnaby, Surrey, Coquitlam, Richmond, New Westminster, and surrounding areas. Whether you're looking for a condo, townhouse, or single-family home, we can help.
+              </AccordionContent>
+            </AccordionItem>
+
+            <AccordionItem value="item-5" className="border rounded-lg px-6">
+              <AccordionTrigger className="text-left font-semibold hover:no-underline" data-testid="faq-trigger-5">
+                How are your agents different from traditional realtors?
+              </AccordionTrigger>
+              <AccordionContent className="text-gray-600" data-testid="faq-content-5">
+                Our agents are salaried professionals, not commission-based. This means they're motivated by your satisfaction and success, not by maximizing their commission. They earn bonuses based on client reviews and successful closings, ensuring they're always working in your best interest.
+              </AccordionContent>
+            </AccordionItem>
+
+            <AccordionItem value="item-6" className="border rounded-lg px-6">
+              <AccordionTrigger className="text-left font-semibold hover:no-underline" data-testid="faq-trigger-6">
+                Is there a catch or hidden fees?
+              </AccordionTrigger>
+              <AccordionContent className="text-gray-600" data-testid="faq-content-6">
+                No catch! There are no hidden fees, no strings attached, and no fine print. We make our money from the seller's commission (which they pay anyway), and we simply choose to share a portion of it with you. It's that simple.
+              </AccordionContent>
+            </AccordionItem>
+          </Accordion>
+
+          <div className="text-center mt-12">
+            <p className="text-gray-600 mb-6">Still have questions?</p>
+            <Link href="/contact">
+              <Button size="lg" data-testid="button-contact-us">
+                Contact Us
+              </Button>
+            </Link>
+          </div>
+        </div>
+      </section>
 
       <Footer />
     </div>
