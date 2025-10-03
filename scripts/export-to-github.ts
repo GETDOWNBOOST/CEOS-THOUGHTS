@@ -91,19 +91,24 @@ async function pushToGitHub() {
       throw error;
     }
 
-    console.log('📝 Creating tree with all files...');
-    const tree = files.map(file => ({
-      path: file.path,
-      mode: '100644' as const,
-      type: 'blob' as const,
-      content: file.content
-    }));
+    console.log('📝 Creating blobs for all files...');
+    const blobs = await Promise.all(
+      files.map(async (file) => {
+        const { data: blob } = await octokit.git.createBlob({
+          owner,
+          repo,
+          content: Buffer.from(file.content).toString('base64'),
+          encoding: 'base64'
+        });
+        return { path: file.path, sha: blob.sha, mode: '100644' as const, type: 'blob' as const };
+      })
+    );
 
+    console.log('🌳 Creating tree with all files...');
     const { data: createdTree } = await octokit.git.createTree({
       owner,
       repo,
-      tree,
-      base_tree: undefined
+      tree: blobs
     });
 
     console.log('💾 Creating commit...');
