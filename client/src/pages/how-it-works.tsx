@@ -73,11 +73,22 @@ export default function HowItWorks() {
           <div className="space-y-12">
             {steps.map((step, index) => {
               const Icon = step.icon;
+              const getGradientClass = (color: string) => {
+                const gradients: Record<string, string> = {
+                  blue: 'bg-gradient-to-br from-blue-500 to-blue-600',
+                  green: 'bg-gradient-to-br from-green-500 to-green-600',
+                  purple: 'bg-gradient-to-br from-purple-500 to-purple-600',
+                  orange: 'bg-gradient-to-br from-orange-500 to-orange-600',
+                  red: 'bg-gradient-to-br from-red-500 to-red-600'
+                };
+                return gradients[color] || 'bg-gradient-to-br from-gray-500 to-gray-600';
+              };
+              
               return (
                 <Card key={index} className="overflow-hidden shadow-xl" data-testid={`step-card-${index}`}>
                   <CardContent className="p-0">
                     <div className="grid md:grid-cols-2 gap-0">
-                      <div className={`bg-gradient-to-br from-${step.color}-500 to-${step.color}-600 p-12 flex items-center justify-center text-white`}>
+                      <div className={`${getGradientClass(step.color)} p-12 flex items-center justify-center text-white`}>
                         <div className="text-center">
                           <div className="text-8xl font-bold opacity-20 mb-4">{step.number}</div>
                           <Icon className="h-24 w-24 mx-auto" />
