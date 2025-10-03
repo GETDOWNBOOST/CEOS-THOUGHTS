@@ -1,9 +1,9 @@
-import { useState } from "react";
+import { useState, useMemo } from "react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/ui/carousel";
-import { X, Heart, Bed, Bath, Square, Sparkles, Home } from "lucide-react";
+import { X, Heart, Bed, Bath, Square, Sparkles, Home, MapPin, TrendingDown, DollarSign, Home as HomeIcon, Star } from "lucide-react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { apiRequest } from "@/lib/queryClient";
 import type { Property } from "@shared/schema";
@@ -62,6 +62,95 @@ export default function SwipeInterface({ properties, onSwipe }: SwipeInterfacePr
       maximumFractionDigits: 0
     }).format(price);
   };
+
+  // Generate AI-powered match reasons based on property features
+  const generateMatchReasons = (property: Property): { icon: any, text: string }[] => {
+    const reasons = [];
+    
+    // Calculate fire sale savings if marketValue exists
+    if (property.marketValue && property.marketValue > property.price) {
+      const savings = property.marketValue - property.price;
+      const discount = ((savings / property.marketValue) * 100).toFixed(0);
+      reasons.push({
+        icon: TrendingDown,
+        text: `Fire Sale Price - ${discount}% off market value (save ${formatPrice(savings)})`
+      });
+    }
+    
+    // Location-based matching
+    const premiumCities = ['Vancouver', 'West Vancouver', 'North Vancouver'];
+    const affordableCities = ['Surrey', 'Langley', 'Maple Ridge', 'Delta'];
+    if (premiumCities.includes(property.city)) {
+      reasons.push({
+        icon: MapPin,
+        text: `Prime ${property.city} location with excellent amenities and transit access`
+      });
+    } else if (affordableCities.includes(property.city)) {
+      reasons.push({
+        icon: DollarSign,
+        text: `Great value in ${property.city} with growing community and family-friendly neighborhoods`
+      });
+    } else {
+      reasons.push({
+        icon: MapPin,
+        text: `${property.city} location offers the perfect balance of urban convenience and suburban comfort`
+      });
+    }
+    
+    // Size-based matching
+    if (property.bedrooms >= 4) {
+      reasons.push({
+        icon: HomeIcon,
+        text: `Spacious ${property.bedrooms}-bedroom layout perfect for growing families or home offices`
+      });
+    } else if (property.bedrooms === 3) {
+      reasons.push({
+        icon: HomeIcon,
+        text: `Versatile 3-bedroom design ideal for small families or professionals needing extra space`
+      });
+    } else {
+      reasons.push({
+        icon: HomeIcon,
+        text: `Efficient ${property.bedrooms}-bedroom layout perfect for first-time buyers or investors`
+      });
+    }
+    
+    // Property type matching
+    const typeMessages: Record<string, string> = {
+      'Condo Apt': 'Low-maintenance condo lifestyle with building amenities and security',
+      'Detached': 'Complete privacy and freedom with your own detached home and yard',
+      'Townhouse': 'Perfect middle ground with townhouse living - space without detached home maintenance',
+      'Duplex': 'Investment potential with duplex - live in one unit, rent the other'
+    };
+    if (typeMessages[property.propertyType]) {
+      reasons.push({
+        icon: Star,
+        text: typeMessages[property.propertyType]
+      });
+    }
+    
+    // Down payment boost
+    if (property.downPaymentBoost && property.downPaymentBoost > 15000) {
+      reasons.push({
+        icon: Sparkles,
+        text: `Generous ${formatPrice(property.downPaymentBoost)} Down Payment Boost to reduce your mortgage`
+      });
+    } else if (property.downPaymentBoost) {
+      reasons.push({
+        icon: Sparkles,
+        text: `${formatPrice(property.downPaymentBoost)} cashback boost helps with closing costs and furniture`
+      });
+    }
+    
+    // Return top 3 reasons for clean display
+    return reasons.slice(0, 3);
+  };
+
+  // Memoize match reasons for current property
+  const matchReasons = useMemo(() => 
+    currentProperty ? generateMatchReasons(currentProperty) : [],
+    [currentProperty?.id]
+  );
 
   if (!currentProperty) {
     return (
@@ -139,6 +228,25 @@ export default function SwipeInterface({ properties, onSwipe }: SwipeInterfacePr
                   </p>
                 </div>
               )}
+
+              {/* Why This Matches You Section */}
+              <div className="bg-gradient-to-br from-blue-50 to-purple-50 border border-blue-200 rounded-lg p-4 mb-4">
+                <h4 className="text-sm font-bold text-gray-900 mb-3 flex items-center">
+                  <Sparkles className="w-4 h-4 mr-2 text-primary" />
+                  Why This Matches You
+                </h4>
+                <div className="space-y-2">
+                  {matchReasons.map((reason, index) => {
+                    const IconComponent = reason.icon;
+                    return (
+                      <div key={index} className="flex items-start text-sm" data-testid={`text-match-reason-${index}`}>
+                        <IconComponent className="w-4 h-4 mr-2 mt-0.5 text-primary flex-shrink-0" />
+                        <span className="text-gray-700">{reason.text}</span>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
               
               <div className="flex space-x-3">
                 <Button
@@ -231,7 +339,7 @@ export default function SwipeInterface({ properties, onSwipe }: SwipeInterfacePr
               It's a Match!
             </DialogTitle>
             <DialogDescription className="text-center text-gray-600 mt-2" data-testid="text-match-description">
-              You loved this property! We'll help you schedule a showing.
+              Our AI found this property perfectly matches your preferences!
             </DialogDescription>
           </DialogHeader>
           
@@ -252,6 +360,25 @@ export default function SwipeInterface({ properties, onSwipe }: SwipeInterfacePr
                 <span data-testid="text-matched-baths">{matchedProperty.bathrooms} Baths</span>
                 <Square className="w-4 h-4 ml-3 mr-1" />
                 <span data-testid="text-matched-sqft">{matchedProperty.squareFeet} sq.ft</span>
+              </div>
+
+              {/* AI Match Explanation */}
+              <div className="bg-gradient-to-br from-blue-50 to-purple-50 border border-primary/20 rounded-lg p-4 mt-4">
+                <h5 className="text-sm font-bold text-gray-900 mb-2 flex items-center" data-testid="text-match-ai-title">
+                  <Sparkles className="w-4 h-4 mr-2 text-primary" />
+                  AI Match Analysis
+                </h5>
+                <div className="space-y-2">
+                  {generateMatchReasons(matchedProperty).map((reason, index) => {
+                    const IconComponent = reason.icon;
+                    return (
+                      <div key={index} className="flex items-start text-sm" data-testid={`text-match-dialog-reason-${index}`}>
+                        <IconComponent className="w-4 h-4 mr-2 mt-0.5 text-primary flex-shrink-0" />
+                        <span className="text-gray-700">{reason.text}</span>
+                      </div>
+                    );
+                  })}
+                </div>
               </div>
               
               <div className="flex space-x-3 mt-6">
