@@ -11,6 +11,11 @@ Down is an AI-powered real estate platform focused on BC (Vancouver, Burnaby, Su
   - How It Works (/how-it-works) - 5-step buyer journey and Down vs Traditional comparison
   - Down Payment Boost (/down-payment-boost) - Detailed program explanation with benefit breakdown
   - Affordability Map (/affordability-map) - BC regional affordability comparison with 9 regions
+- **Swipe Interface Enhancements**:
+  - Image carousel with Embla Carousel React for multi-image property browsing
+  - "It's a Match!" Tinder-style dialog popup when users like properties
+  - Liked homes sidebar showing count badge and property thumbnails with navigation
+  - Comprehensive data-testid attributes across all interactive and informational elements
 - **Footer Enhancement**: Fixed nested anchor tag warnings and updated all links to new pages
 - **Geographic Focus**: All 22 properties migrated from Ontario to BC cities
 
@@ -80,6 +85,7 @@ The application is configured for **Replit** deployment with hot module replacem
 - **class-variance-authority** - Utility for managing component variants
 - **clsx** - Conditional className utility
 - **wouter** - Lightweight client-side router
+- **embla-carousel-react** - Image carousel for property galleries
 
 ## Replit Integration
 - **@replit/vite-plugin-runtime-error-modal** - Development error overlay
