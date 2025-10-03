@@ -72,40 +72,40 @@ export class MemStorage implements IStorage {
   }
 
   private seedData() {
-    // Seed agents
+    // Seed agents - BC Lower Mainland focused
     const agents: InsertAgent[] = [
       {
         firstName: "Joshua",
         lastName: "Daniel",
         email: "joshua.daniel@down.ca",
-        phone: "+1-416-555-0100",
-        profileImageUrl: "/attached_assets/Untitled design (1)_1759140050454.jpg",
+        phone: "+1-604-332-5222",
+        profileImageUrl: "https://cdn.lofty.com/image/fs/user-info/202551/10/w600_original_ba634f33-16b4-44a0-8646-0e062636a15e-jpeg.webp",
         title: "CEO & REALTOR",
-        experience: 12,
-        regions: ["Vancouver"],
-        bio: "Former Amazon executive leveraging AI and technology to revolutionize real estate. 12+ years of experience building scalable platforms and leading high-performance teams."
+        experience: 10,
+        regions: ["Vancouver", "Burnaby", "Richmond"],
+        bio: "Tech-Savvy REALTOR® Delivering Honest, Strategic Real Estate Solutions Across the Lower Mainland & Beyond. After 10 years in tech at Amazon, Joshua brings innovation to real estate."
       },
       {
         firstName: "Syl",
         lastName: "W",
         email: "syl.w@down.ca",
-        phone: "+1-416-555-0101",
+        phone: "+1-604-555-0101",
         profileImageUrl: "S_LOGO",
         title: "Co-Founder",
         experience: 11,
-        regions: ["Vancouver"],
+        regions: ["Vancouver", "North Vancouver"],
         bio: "Innovative leader with 11+ years in tech and real estate. Former Amazon strategist focused on AI-powered customer experiences and market disruption."
       },
       {
         firstName: "Sarah",
         lastName: "Chen",
         email: "sarah.chen@down.ca",
-        phone: "+1-416-555-0123",
+        phone: "+1-604-555-0123",
         profileImageUrl: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&h=150&q=80",
         title: "Senior Buyer's Agent",
         experience: 5,
-        regions: ["Toronto", "GTA"],
-        bio: "Specialized in first-time home buyers with expertise in Toronto and GTA markets."
+        regions: ["Vancouver", "Burnaby", "New Westminster"],
+        bio: "Specialized in first-time home buyers with expertise in Vancouver and surrounding areas. Fluent in Mandarin and English."
       },
       {
         firstName: "Michael",
@@ -116,29 +116,84 @@ export class MemStorage implements IStorage {
         title: "Buyer's Agent",
         experience: 3,
         regions: ["Vancouver", "Burnaby"],
-        bio: "Focused on helping young professionals find their perfect home in Vancouver."
+        bio: "Focused on helping young professionals find their perfect home in Vancouver's competitive market."
       },
       {
         firstName: "Emily",
-        lastName: "Johnson",
-        email: "emily.johnson@down.ca",
-        phone: "+1-514-555-0125",
+        lastName: "Thompson",
+        email: "emily.thompson@down.ca",
+        phone: "+1-604-555-0125",
         profileImageUrl: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&h=150&q=80",
         title: "Senior Buyer's Agent",
         experience: 7,
-        regions: ["Montreal", "Laval"],
-        bio: "Bilingual agent with extensive knowledge of Montreal's diverse neighborhoods."
+        regions: ["Surrey", "Langley", "Delta"],
+        bio: "Expert in Fraser Valley real estate with deep knowledge of Surrey, Langley, and Delta neighborhoods."
       },
       {
         firstName: "David",
         lastName: "Kim",
         email: "david.kim@down.ca",
-        phone: "+1-403-555-0126",
+        phone: "+1-604-555-0126",
         profileImageUrl: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&h=150&q=80",
         title: "Buyer's Agent",
         experience: 4,
-        regions: ["Calgary", "Edmonton"],
-        bio: "Helping families find their dream homes in Alberta's growing markets."
+        regions: ["Coquitlam", "Port Coquitlam", "Port Moody"],
+        bio: "Helping families find their dream homes in the Tri-Cities area. Fluent in Korean and English."
+      },
+      {
+        firstName: "Jessica",
+        lastName: "Patel",
+        email: "jessica.patel@down.ca",
+        phone: "+1-604-555-0127",
+        profileImageUrl: "https://images.unsplash.com/photo-1580489944761-15a19d654956?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&h=150&q=80",
+        title: "Senior Buyer's Agent",
+        experience: 8,
+        regions: ["Richmond", "Vancouver"],
+        bio: "Richmond specialist with exceptional knowledge of the Asian-Canadian market. Fluent in English, Punjabi, and Hindi."
+      },
+      {
+        firstName: "Ryan",
+        lastName: "MacDonald",
+        email: "ryan.macdonald@down.ca",
+        phone: "+1-604-555-0128",
+        profileImageUrl: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&h=150&q=80",
+        title: "Buyer's Agent",
+        experience: 6,
+        regions: ["West Vancouver", "North Vancouver"],
+        bio: "Luxury home specialist serving the North Shore. Expert in waterfront and mountain properties."
+      },
+      {
+        firstName: "Priya",
+        lastName: "Sharma",
+        email: "priya.sharma@down.ca",
+        phone: "+1-604-555-0129",
+        profileImageUrl: "https://images.unsplash.com/photo-1594744803329-e58b31de8bf5?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&h=150&q=80",
+        title: "Buyer's Agent",
+        experience: 5,
+        regions: ["Surrey", "Langley"],
+        bio: "Dedicated to helping first-time buyers in Surrey and Langley achieve homeownership. Fluent in English and Punjabi."
+      },
+      {
+        firstName: "James",
+        lastName: "Wong",
+        email: "james.wong@down.ca",
+        phone: "+1-604-555-0130",
+        profileImageUrl: "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&h=150&q=80",
+        title: "Senior Buyer's Agent",
+        experience: 9,
+        regions: ["Burnaby", "New Westminster", "Coquitlam"],
+        bio: "Burnaby market expert with deep connections in the community. Fluent in Cantonese, Mandarin, and English."
+      },
+      {
+        firstName: "Amanda",
+        lastName: "Lee",
+        email: "amanda.lee@down.ca",
+        phone: "+1-604-555-0131",
+        profileImageUrl: "https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&h=150&q=80",
+        title: "Buyer's Agent",
+        experience: 4,
+        regions: ["Maple Ridge", "Langley"],
+        bio: "Passionate about helping families find affordable homes in Maple Ridge and Langley with great schools and community."
       }
     ];
 
