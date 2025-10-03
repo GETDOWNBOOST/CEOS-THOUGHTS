@@ -26,8 +26,36 @@ export default function PropertySearch() {
     bedrooms: undefined
   });
 
-  const { data: properties, isLoading } = useQuery<Property[]>({
-    queryKey: ["/api/properties", filters],
+  const { data: allProperties, isLoading } = useQuery<Property[]>({
+    queryKey: ["/api/properties"],
+  });
+
+  // Filter properties client-side based on selected filters
+  const properties = allProperties?.filter(property => {
+    // City filter
+    if (filters.city && property.city !== filters.city) {
+      return false;
+    }
+    
+    // Price range filter
+    if (filters.priceMin && property.price < filters.priceMin) {
+      return false;
+    }
+    if (filters.priceMax && property.price > filters.priceMax) {
+      return false;
+    }
+    
+    // Property type filter
+    if (filters.propertyType && filters.propertyType !== "All Types" && property.propertyType !== filters.propertyType) {
+      return false;
+    }
+    
+    // Bedrooms filter
+    if (filters.bedrooms && property.bedrooms < Number(filters.bedrooms)) {
+      return false;
+    }
+    
+    return true;
   });
 
   const handleFilterChange = (key: string, value: string) => {
