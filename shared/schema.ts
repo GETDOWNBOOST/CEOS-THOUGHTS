@@ -17,6 +17,7 @@ export const users = pgTable("users", {
 export const properties = pgTable("properties", {
   id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
   price: integer("price").notNull(),
+  marketValue: integer("market_value"),
   address: text("address").notNull(),
   city: text("city").notNull(),
   province: text("province").notNull(),
@@ -27,6 +28,7 @@ export const properties = pgTable("properties", {
   squareFeet: integer("square_feet").notNull(),
   description: text("description"),
   imageUrl: text("image_url").notNull(),
+  gallery: json("gallery").$type<string[]>(),
   listingDate: timestamp("listing_date").defaultNow(),
   isActive: boolean("is_active").default(true),
   downPaymentBoost: integer("down_payment_boost"),

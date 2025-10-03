@@ -475,14 +475,17 @@ export class MemStorage implements IStorage {
 
     properties.forEach(property => {
       const id = randomUUID();
-      this.properties.set(id, { 
-        ...property, 
-        id, 
+      const prop: Property = {
+        ...property,
+        id,
         listingDate: new Date(),
         isActive: property.isActive ?? true,
-        downPaymentBoost: property.downPaymentBoost || null,
-        description: property.description || null
-      });
+        downPaymentBoost: property.downPaymentBoost ?? null,
+        description: property.description ?? null,
+        marketValue: property.marketValue ?? null,
+        gallery: property.gallery ?? null
+      };
+      this.properties.set(id, prop);
     });
   }
 
