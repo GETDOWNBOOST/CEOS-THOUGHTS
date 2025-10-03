@@ -109,11 +109,11 @@ export default function FireSale() {
               {fireSaleProperties.map((property) => (
                 <div key={property.id} className="relative">
                   <div className="absolute top-4 right-4 z-10">
-                    <Badge variant="destructive" className="px-3 py-1 text-sm font-bold">
+                    <Badge variant="destructive" className="px-3 py-1 text-sm font-bold" data-testid={`badge-fire-sale-${property.id}`}>
                       🔥 FIRE SALE
                     </Badge>
                   </div>
-                  <PropertyCard property={property} />
+                  <PropertyCard property={property} showMarketValue={true} />
                 </div>
               ))}
             </div>

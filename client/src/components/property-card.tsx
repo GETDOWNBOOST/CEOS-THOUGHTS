@@ -8,9 +8,10 @@ import type { Property } from "@shared/schema";
 interface PropertyCardProps {
   property: Property;
   showActions?: boolean;
+  showMarketValue?: boolean;
 }
 
-export default function PropertyCard({ property, showActions = true }: PropertyCardProps) {
+export default function PropertyCard({ property, showActions = true, showMarketValue = false }: PropertyCardProps) {
   const formatPrice = (price: number) => {
     return new Intl.NumberFormat('en-CA', {
       style: 'currency',
@@ -19,22 +20,42 @@ export default function PropertyCard({ property, showActions = true }: PropertyC
     }).format(price);
   };
 
+  const marketValue = property.marketValue || Math.round(property.price * 1.18);
+  const discountPercent = Math.round(((marketValue - property.price) / marketValue) * 100);
+
   return (
-    <Card className="overflow-hidden hover:shadow-xl transition-shadow">
+    <Card className="overflow-hidden hover:shadow-xl transition-shadow" data-testid={`card-property-${property.id}`}>
       <div className="relative">
         <img 
           src={property.imageUrl} 
           alt={`${property.address} exterior`}
           className="w-full h-48 object-cover"
+          data-testid={`img-property-${property.id}`}
         />
-        <button className="absolute top-4 right-4 text-white hover:text-red-500 transition-colors">
+        <button className="absolute top-4 right-4 text-white hover:text-red-500 transition-colors" data-testid={`button-favorite-${property.id}`}>
           <Heart className="w-6 h-6" />
         </button>
       </div>
       
       <CardContent className="p-6">
         <div className="flex justify-between items-start mb-2">
-          <h3 className="text-xl font-bold text-gray-900">{formatPrice(property.price)}</h3>
+          {showMarketValue ? (
+            <div className="flex flex-col">
+              <span className="text-sm text-gray-500 line-through" data-testid={`text-market-value-${property.id}`}>
+                {formatPrice(marketValue)}
+              </span>
+              <h3 className="text-2xl font-bold text-red-600" data-testid={`text-price-${property.id}`}>
+                {formatPrice(property.price)}
+              </h3>
+              <span className="text-sm text-green-600 font-semibold" data-testid={`text-discount-${property.id}`}>
+                {discountPercent}% below market
+              </span>
+            </div>
+          ) : (
+            <h3 className="text-xl font-bold text-gray-900" data-testid={`text-price-${property.id}`}>
+              {formatPrice(property.price)}
+            </h3>
+          )}
         </div>
         <p className="text-gray-600 mb-3">{property.address}, {property.city}, {property.province}</p>
         
