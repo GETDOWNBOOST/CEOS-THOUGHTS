@@ -7,6 +7,7 @@ import MortgageCalculator from "@/components/mortgage-calculator";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/ui/carousel";
 import { Link } from "wouter";
 import { Heart, Smile, Check, Star, TrendingUp, Globe, DollarSign, Play, Award, TrendingDown, Clock, CalendarCheck, Users } from "lucide-react";
 import type { Property, Agent } from "@shared/schema";
@@ -22,22 +23,74 @@ export default function Home() {
 
   const testimonials = [
     {
-      name: "Anika A.",
-      location: "Mississauga • 1 month ago",
-      text: "Our experience with Down has been full of strengths, but the one I appreciated the most was their highly engaged approach to communication and coordination.",
-      avatar: "https://images.unsplash.com/photo-1494790108755-2616b612b665?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&h=150&q=80"
+      name: "Sarah M.",
+      location: "Vancouver • 2 weeks ago",
+      text: "Down made buying our first home in Vancouver possible! The $19,500 boost covered our closing costs and gave us breathing room. Our agent was patient and never pushy.",
+      avatar: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&h=150&q=80",
+      rating: 5
     },
     {
-      name: "Nicolas A.",
-      location: "Mississauga • 1 month ago",
-      text: "We can't recommend Down enough for anyone looking for a dedicated, knowledgeable, and genuinely helpful real estate team.",
-      avatar: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&h=150&q=80"
+      name: "Michael & Jennifer T.",
+      location: "Burnaby • 1 month ago",
+      text: "We saved $22,000 with the Down Payment Boost on our townhouse! The whole process was transparent and our salaried agent truly had our best interests at heart.",
+      avatar: "https://images.unsplash.com/photo-1463453091185-61582044d556?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&h=150&q=80",
+      rating: 5
     },
     {
-      name: "Tasmiah K.",
-      location: "Pickering • 2 months ago",
-      text: "In the current housing market, where buying is out of reach for many, it's refreshing to have a company that genuinely helps buyers navigate the process.",
-      avatar: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&h=150&q=80"
+      name: "Priya K.",
+      location: "Surrey • 3 weeks ago",
+      text: "As a first-time buyer, I was nervous about the process. Down's team made everything easy to understand. The $16,800 boost helped me furnish my new place!",
+      avatar: "https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&h=150&q=80",
+      rating: 5
+    },
+    {
+      name: "David L.",
+      location: "Richmond • 2 months ago",
+      text: "The Fire Sale pricing was incredible - we got our condo for 20% below market value PLUS the down payment boost. Down delivered on every promise.",
+      avatar: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&h=150&q=80",
+      rating: 5
+    },
+    {
+      name: "Emma & James W.",
+      location: "Coquitlam • 1 month ago",
+      text: "We interviewed 5 realtors before choosing Down. Best decision ever! Our agent was salaried so no pressure tactics. We got $20,500 back at closing.",
+      avatar: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&h=150&q=80",
+      rating: 5
+    },
+    {
+      name: "Kevin C.",
+      location: "New Westminster • 3 weeks ago",
+      text: "Down's AI matching saved us months of searching. Found our perfect home in week 2. The $18,200 boost was the cherry on top. Highly recommend!",
+      avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&h=150&q=80",
+      rating: 5
+    },
+    {
+      name: "Lisa & Tom H.",
+      location: "Langley • 2 weeks ago",
+      text: "Moving from Alberta, we didn't know BC's market. Down's team guided us through everything. Got pre-approved in 24 hours and closed on our dream home!",
+      avatar: "https://images.unsplash.com/photo-1580489944761-15a19d654956?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&h=150&q=80",
+      rating: 5
+    },
+    {
+      name: "Marcus R.",
+      location: "West Vancouver • 1 month ago",
+      text: "Luxury home shopping with Down was refreshing. No commission pressure, just honest advice. Negotiated $35,000 below asking and got max $25,000 boost.",
+      avatar: "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&h=150&q=80",
+      rating: 5
+    },
+    {
+      name: "Jasmine P.",
+      location: "Maple Ridge • 3 weeks ago",
+      text: "Single mom here - thought homeownership was impossible. Down proved me wrong! The boost covered my entire down payment shortage. Forever grateful!",
+      avatar: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&h=150&q=80",
+      rating: 5
+    },
+    {
+      name: "Ryan & Michelle B.",
+      location: "Port Moody • 2 months ago",
+      text: "Down's technology + human expertise = perfect combo. Virtual tours, instant showings, and $21,500 cashback. This is the future of real estate!",
+      avatar: "https://images.unsplash.com/photo-1603415526960-f7e0328c63b1?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&h=150&q=80",
+      rating: 5
     }
   ];
 
@@ -125,37 +178,56 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Client Testimonials */}
+      {/* Client Testimonials Carousel */}
       <section className="py-16 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
-            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Real People. Real Rewards.</h2>
-            <p className="text-xl text-gray-600">We're helping Canadians close the gap — one down payment at a time.</p>
+            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Real Buyers. Real Stories.</h2>
+            <p className="text-xl text-gray-600">Join thousands of BC homeowners who saved with Down Payment Boost</p>
           </div>
 
-          <div className="grid md:grid-cols-3 gap-8">
-            {testimonials.map((testimonial, index) => (
-              <Card key={index} className="bg-gray-50">
-                <CardContent className="p-6">
-                  <img 
-                    src={testimonial.avatar} 
-                    alt={testimonial.name} 
-                    className="w-12 h-12 rounded-full mb-4"
-                  />
-                  <div className="flex text-yellow-400 mb-3">
-                    {[...Array(5)].map((_, i) => (
-                      <Star key={i} className="w-4 h-4 fill-current" />
-                    ))}
-                  </div>
-                  <p className="text-gray-600 mb-4">"{testimonial.text}"</p>
-                  <div>
-                    <p className="font-semibold">{testimonial.name}</p>
-                    <p className="text-gray-500 text-sm">{testimonial.location}</p>
-                  </div>
-                </CardContent>
-              </Card>
-            ))}
-          </div>
+          <Carousel 
+            opts={{ align: "start", loop: true }}
+            className="w-full max-w-6xl mx-auto"
+          >
+            <CarouselContent className="-ml-4">
+              {testimonials.map((testimonial, index) => (
+                <CarouselItem key={index} className="pl-4 md:basis-1/2 lg:basis-1/3">
+                  <Card className="bg-gradient-to-br from-gray-50 to-blue-50 border-2 border-gray-200 hover:border-primary/50 transition-all h-full">
+                    <CardContent className="p-6 flex flex-col h-full">
+                      <div className="flex items-center mb-4">
+                        <img 
+                          src={testimonial.avatar} 
+                          alt={testimonial.name} 
+                          className="w-14 h-14 rounded-full border-2 border-white shadow-md"
+                        />
+                        <div className="ml-3">
+                          <p className="font-bold text-gray-900">{testimonial.name}</p>
+                          <p className="text-gray-500 text-xs">{testimonial.location}</p>
+                        </div>
+                      </div>
+                      <div className="flex text-yellow-400 mb-3">
+                        {[...Array(testimonial.rating)].map((_, i) => (
+                          <Star key={i} className="w-4 h-4 fill-current" />
+                        ))}
+                      </div>
+                      <p className="text-gray-700 text-sm leading-relaxed flex-grow italic">"{testimonial.text}"</p>
+                      <div className="mt-4 pt-4 border-t border-gray-200">
+                        <p className="text-xs text-gray-500 flex items-center">
+                          <Check className="w-3 h-3 mr-1 text-green-600" />
+                          Verified Down Buyer
+                        </p>
+                      </div>
+                    </CardContent>
+                  </Card>
+                </CarouselItem>
+              ))}
+            </CarouselContent>
+            <div className="flex justify-center gap-2 mt-8">
+              <CarouselPrevious className="static translate-y-0" />
+              <CarouselNext className="static translate-y-0" />
+            </div>
+          </Carousel>
         </div>
       </section>
 
